@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-checkin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320">
+            <defs>
+              <radialGradient id="p3-aura" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#154C3B" stop-opacity="0.075"/>
+                <stop offset="70%" stop-color="#154C3B" stop-opacity="0.025"/>
+                <stop offset="100%" stop-color="#154C3B" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="p3-ground" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0B2C22" stop-opacity="0.16"/>
+                <stop offset="65%" stop-color="#0B2C22" stop-opacity="0.05"/>
+                <stop offset="100%" stop-color="#0B2C22" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="p3-header" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1A5945"/>
+                <stop offset="55%" stop-color="#134535"/>
+                <stop offset="100%" stop-color="#0C2F24"/>
+              </linearGradient>
+              <linearGradient id="p3-paper" x1="0%" y1="0%" x2="90%" y2="100%">
+                <stop offset="0%" stop-color="#FDFBF7"/>
+                <stop offset="60%" stop-color="#F6F2E9"/>
+                <stop offset="100%" stop-color="#EAE3D5"/>
+              </linearGradient>
+              <linearGradient id="p3-curl" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#D7CFC0"/>
+                <stop offset="55%" stop-color="#EFE9DC"/>
+                <stop offset="100%" stop-color="#DDD5C6"/>
+              </linearGradient>
+              <linearGradient id="p3-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F0CE90"/>
+                <stop offset="50%" stop-color="#DFB267"/>
+                <stop offset="100%" stop-color="#B88940"/>
+              </linearGradient>
+              <filter id="p3-soft-sh" x="-25%" y="-25%" width="150%" height="150%">
+                <feOffset dx="0" dy="6" in="SourceAlpha" result="off"/>
+                <feGaussianBlur stdDeviation="5.5" in="off" result="blur"/>
+                <feColorMatrix type="matrix" values="0 0 0 0 0.04  0 0 0 0 0.17  0 0 0 0 0.13  0 0 0 0.15 0" in="blur" result="sh"/>
+                <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <ellipse cx="240" cy="162" rx="116" ry="88" fill="url(#p3-aura)"/>
+            <ellipse cx="240" cy="264" rx="108" ry="13" fill="url(#p3-ground)"/>
+
+            <!-- 统一微点缀 -->
+            <circle cx="358" cy="94" r="2.5" fill="#DFB267" opacity="0.72"/>
+            <circle cx="118" cy="144" r="3.8" fill="none" stroke="#89A096" stroke-width="1.2" opacity="0.45"/>
+            <g stroke="#7D968B" stroke-width="1.3" stroke-linecap="round" opacity="0.45">
+              <line x1="362" y1="216" x2="362" y2="224"/>
+              <line x1="358" y1="220" x2="366" y2="220"/>
+            </g>
+            <circle cx="124" cy="222" r="2.1" fill="#DFB267" opacity="0.55"/>
+
+            <g filter="url(#p3-soft-sh)">
+              <!-- 左下垂落的深墨绿丝带书签 -->
+              <path d="M 168 232 L 182 232 L 182 258 L 175 251.5 L 168 258 Z" fill="#134535"/>
+              <line x1="171" y1="236" x2="171" y2="253" stroke="#E5B870" stroke-opacity="0.45" stroke-width="1"/>
+
+              <!-- 底层叠放纸页（体现书本厚度，并在右下翘角下显露） -->
+              <rect x="152" y="86" width="182" height="158" rx="12" fill="#E3DCD0" stroke="#154C3B" stroke-opacity="0.18" stroke-width="1.2"/>
+
+              <!-- 主体顶页：右下角如 Logo 1 般柔弧轻翘 -->
+              <path d="M 148 112 L 330 112 L 330 202 C 322 224, 304 238, 282 238 L 158 238 Q 148 238, 148 228 Z" fill="url(#p3-paper)" stroke="#154C3B" stroke-opacity="0.2" stroke-width="1.3"/>
+
+              <!-- 翘角投在底层纸页上的柔影 -->
+              <path d="M 282 238 C 304 238, 322 224, 330 202 L 330 230 Q 330 238, 322 238 Z" fill="#0B2C22" fill-opacity="0.06"/>
+
+              <!-- 深墨绿精装顶部封面头 -->
+              <path d="M 148 84 Q 148 72, 160 72 L 318 72 Q 330 72, 330 84 L 330 115 L 148 115 Z" fill="url(#p3-header)"/>
+              <line x1="150" y1="112" x2="328" y2="112" stroke="#E5B870" stroke-opacity="0.32" stroke-width="1.1"/>
+              <!-- 封面头微高光 -->
+              <path d="M 160 73.2 L 318 73.2" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2" stroke-linecap="round"/>
+
+              <!-- 双枚极简暖金装订环 -->
+              <circle cx="192" cy="86" r="4.6" fill="#09241B"/>
+              <rect x="187.5" y="61" width="9" height="25" rx="4.5" fill="url(#p3-gold)"/>
+              <line x1="190" y1="65" x2="190" y2="81" stroke="#FFF7E6" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>
+
+              <circle cx="286" cy="86" r="4.6" fill="#09241B"/>
+              <rect x="281.5" y="61" width="9" height="25" rx="4.5" fill="url(#p3-gold)"/>
+              <line x1="284" y1="65" x2="284" y2="81" stroke="#FFF7E6" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>
+
+              <!-- 未打卡的极简 4×3 节奏格（右下角自然藏于翘页下） -->
+              <!-- Day 1 焦点格：虚线暖金等待首次打卡 -->
+              <rect x="172" y="132" width="24" height="21" rx="5.5" fill="#E5B870" fill-opacity="0.14" stroke="#DCA95D" stroke-width="1.6" stroke-dasharray="3.8 3"/>
+              <circle cx="184" cy="142.5" r="2.3" fill="#DCA95D"/>
+
+              <!-- 其余静默留白格 -->
+              <g fill="#F1EDE4" stroke="#CCD6D1" stroke-width="1.25">
+                <!-- 第 1 行 -->
+                <rect x="208" y="132" width="24" height="21" rx="5.5"/>
+                <rect x="244" y="132" width="24" height="21" rx="5.5"/>
+                <rect x="280" y="132" width="24" height="21" rx="5.5"/>
+                <!-- 第 2 行 -->
+                <rect x="172" y="164" width="24" height="21" rx="5.5"/>
+                <rect x="208" y="164" width="24" height="21" rx="5.5"/>
+                <rect x="244" y="164" width="24" height="21" rx="5.5"/>
+                <rect x="280" y="164" width="24" height="21" rx="5.5"/>
+                <!-- 第 3 行（右侧两格留给柔弧翘角） -->
+                <rect x="172" y="196" width="24" height="21" rx="5.5"/>
+                <rect x="208" y="196" width="24" height="21" rx="5.5"/>
+                <rect x="244" y="196" width="24" height="21" rx="5.5" opacity="0.65"/>
+              </g>
+
+              <!-- 右下柔弧翻翘纸角背面（呼应 Logo 1） -->
+              <path d="M 282 238 C 292 226, 296 213, 295 203 C 308 205.5, 320 205, 330 202 C 322 224, 304 238, 282 238 Z" fill="url(#p3-curl)" stroke="#154C3B" stroke-opacity="0.22" stroke-width="1.2"/>
+              <path d="M 296 204 C 307 206, 319 205.5, 328.5 203" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.1"/>
+            </g>
+          </svg>

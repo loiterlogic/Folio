@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-spine-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+              <defs>
+                <linearGradient id="sp3-pri" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1A5945"/>
+                  <stop offset="100%" stop-color="#0E3629"/>
+                </linearGradient>
+                <linearGradient id="sp3-acc" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F0CB88"/>
+                  <stop offset="100%" stop-color="#C69546"/>
+                </linearGradient>
+              </defs>
+              <!-- 经典燕尾书签丝带 + 暖金菱徽：严格位于 x:58..134, y:42..149 -->
+              <path class="sp-primary" d="M 65 42 L 127 42 Q 134 42, 134 49 L 134 144 Q 134 149.5, 128.5 147 L 96 125 L 63.5 147 Q 58 149.5, 58 144 L 58 49 Q 58 42, 65 42 Z" fill="url(#sp3-pri)"/>
+              <path class="sp-accent" d="M 96 67 L 113 84 L 96 101 L 79 84 Z" fill="url(#sp3-acc)"/>
+            </svg>

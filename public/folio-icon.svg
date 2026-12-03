@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <!-- 图书馆深墨绿绒面径向光感 -->
+    <radialGradient id="va-bg" cx="32%" cy="20%" r="88%">
+      <stop offset="0%" stop-color="#253F33"/>
+      <stop offset="55%" stop-color="#182A22"/>
+      <stop offset="100%" stop-color="#0F1C16"/>
+    </radialGradient>
+    <!-- 书脊微弧受光 -->
+    <linearGradient id="va-spine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B9B2A3"/>
+      <stop offset="52%" stop-color="#D7D0C2"/>
+      <stop offset="100%" stop-color="#C3BCAD"/>
+    </linearGradient>
+    <!-- 顶页柔弧受光（中间纸拱最亮） -->
+    <linearGradient id="va-top" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E5DFD3"/>
+      <stop offset="44%" stop-color="#FDFBF7"/>
+      <stop offset="100%" stop-color="#EFE9DD"/>
+    </linearGradient>
+    <!-- 中页柔弧受光（略低半档明度拉开前后景） -->
+    <linearGradient id="va-mid" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D6CFC0"/>
+      <stop offset="46%" stop-color="#EFEAE0"/>
+      <stop offset="100%" stop-color="#DFD8C9"/>
+    </linearGradient>
+    <!-- 折页投在书脊上的克制投影 -->
+    <linearGradient id="va-sh" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0E1B15" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#0E1B15" stop-opacity="0"/>
+    </linearGradient>
+    <!-- 整体悬浮在深绿封面上的柔和环境阴影 -->
+    <filter id="va-drop" x="-20%" y="-20%" width="140%" height="145%">
+      <feOffset dx="0" dy="8" in="SourceAlpha" result="off"/>
+      <feGaussianBlur stdDeviation="8" in="off" result="blur"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.03  0 0 0 0 0.08  0 0 0 0 0.06  0 0 0 0.52 0" in="blur" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 深墨绿底板与极微弱内边缘高光 -->
+  <rect width="256" height="256" rx="56" fill="url(#va-bg)"/>
+  <rect x="1" y="1" width="254" height="254" rx="55" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2"/>
+
+  <g filter="url(#va-drop)">
+    <!-- 书脊底页 -->
+    <path d="M 80 65 L 112 58 L 112 199 C 112 202.5, 110 204.5, 106.5 205 L 84.5 208.5 C 81.5 209, 80 207.2, 80 204.5 Z"
+          fill="url(#va-spine)"/>
+
+    <!-- 两片折页在书脊上投下的精准弧形阴影 -->
+    <path d="M 80 96 C 91 91.5, 102 88, 112 85.8 L 112 104 C 102 106.5, 91 110, 80 114.5 Z" fill="url(#va-sh)"/>
+    <path d="M 80 153 C 91 148.5, 102 145, 112 143 L 112 161 C 102 163.5, 91 167, 80 171.5 Z" fill="url(#va-sh)"/>
+
+    <!-- 中层柔弧折页 -->
+    <path d="M 80 124 C 106 113, 136 109, 159 110 Q 163 110.2, 163 114 L 163 136 Q 163 140.3, 159 140.2 C 136 139.2, 106 143.2, 80 153 Z"
+          fill="url(#va-mid)"/>
+    <path d="M 81 124.2 C 106 113.5, 136 109.5, 160.5 110.5"
+          fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2"/>
+
+    <!-- 顶层柔弧折页 -->
+    <path d="M 80 65 C 110 53, 148 48, 182 49 Q 186 49.2, 186 53 L 186 77 Q 186 81.3, 182 81.2 C 148 80.2, 110 85.2, 80 96 Z"
+          fill="url(#va-top)"/>
+    <path d="M 81 65.2 C 110 53.5, 148 48.5, 183.5 49.5"
+          fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.3"/>
+  </g>
+</svg>

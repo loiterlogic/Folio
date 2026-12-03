@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-badge-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+          <defs>
+            <linearGradient id="bd1-rim" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="#E7DEC9"/>
+              <stop offset="48%" stop-color="#C9BA9C"/>
+              <stop offset="100%" stop-color="#9A8A6E"/>
+            </linearGradient>
+            <radialGradient id="bd1-enamel" cx="38%" cy="28%" r="76%">
+              <stop offset="0%" stop-color="#1C5D49"/>
+              <stop offset="58%" stop-color="#134233"/>
+              <stop offset="100%" stop-color="#0B2A20"/>
+            </radialGradient>
+            <linearGradient id="bd1-paper" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FDFBF7"/>
+              <stop offset="55%" stop-color="#F2ECE0"/>
+              <stop offset="100%" stop-color="#DDD5C4"/>
+            </linearGradient>
+            <linearGradient id="bd1-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#EED198"/>
+              <stop offset="100%" stop-color="#BE924B"/>
+            </linearGradient>
+            <filter id="bd1-sh" x="-22%" y="-22%" width="144%" height="148%">
+              <feOffset dx="0" dy="14" in="SourceAlpha" result="off"/>
+              <feGaussianBlur stdDeviation="14" in="off" result="blur"/>
+              <feColorMatrix type="matrix" values="0 0 0 0 0.03  0 0 0 0 0.14  0 0 0 0 0.10  0 0 0 0.34 0" in="blur" result="sh"/>
+              <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <g filter="url(#bd1-sh)">
+            <!-- 极简正圆哑银金外圈 -->
+            <circle cx="256" cy="256" r="174" fill="url(#bd1-rim)"/>
+            <circle cx="256" cy="256" r="168" fill="none" stroke="#FFF9ED" stroke-opacity="0.45" stroke-width="2"/>
+            <!-- 深墨绿珐琅章面 -->
+            <circle cx="256" cy="256" r="154" fill="url(#bd1-enamel)"/>
+            <circle cx="256" cy="256" r="142" fill="none" stroke="#D8C9AA" stroke-opacity="0.28" stroke-width="1.6"/>
+            <!-- JS 注入：上半环 7 枚极细节奏圆点 -->
+            <g id="bd1-dots"><circle cx="141.1" cy="172.5" r="3.4" fill="#E5D9BF" opacity="0.85"/><circle cx="172.5" cy="141.1" r="3.4" fill="#E5D9BF" opacity="0.85"/><circle cx="212.1" cy="120.9" r="3.4" fill="#E5D9BF" opacity="0.85"/><circle cx="256.0" cy="114.0" r="4.8" fill="url(#bd1-gold)" opacity="1"/><circle cx="299.9" cy="120.9" r="3.4" fill="#E5D9BF" opacity="0.85"/><circle cx="339.5" cy="141.1" r="3.4" fill="#E5D9BF" opacity="0.85"/><circle cx="370.9" cy="172.5" r="3.4" fill="#E5D9BF" opacity="0.85"/></g>
+
+            <!-- 中心图形：单叶柔弧书页 + 初萌嫩芽（象征第一周起步） -->
+            <!-- 柔和底影 -->
+            <ellipse cx="256" cy="340" rx="58" ry="9" fill="#061913" opacity="0.38"/>
+            <!-- 单页柔弧纸叶 -->
+            <path d="M 192 204 C 228 184, 276 176, 316 180 Q 323 181, 323 189 L 323 288 Q 323 295, 316 296 C 276 292, 228 300, 192 320 Q 186 322, 186 315 L 186 212 Q 186 207, 192 204 Z" fill="url(#bd1-paper)"/>
+            <path d="M 193 206 C 228 186.5, 275 178.5, 315 182.2" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- 书脊折痕与页面微饰线 -->
+            <path d="M 206 202 L 206 310" stroke="#C7BEB0" stroke-width="2" opacity="0.55"/>
+            <!-- 嫩芽双叶（暖金）落在书页下方中轴 -->
+            <g transform="translate(256, 250)">
+              <path d="M 0 24 L 0 -10" stroke="url(#bd1-gold)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M 0 2 C -4 -14, -22 -22, -32 -18 C -30 -4, -16 8, 0 4 Z" fill="url(#bd1-gold)"/>
+              <path d="M 0 -4 C 6 -20, 24 -26, 34 -20 C 30 -6, 16 4, 0 -1 Z" fill="url(#bd1-gold)"/>
+            </g>
+          </g>
+        </svg>

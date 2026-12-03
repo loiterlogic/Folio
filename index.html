@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F5F5F2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)" />
+    <!-- Icons: folio-icon.svg is the master; every bitmap below is generated from it
+         by scripts/generate-brand-assets.py. -->
+    <link rel="icon" type="image/svg+xml" href="/folio-icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Folio · 考研 List 刷词</title>
+    <meta name="description" content="面向考研人群的极简 List 刷词法移动端应用，支持四本独立词书、艾宾浩斯自动延后复习、分级熟记度与 Markdown 导出。" />
+    <meta property="og:title" content="Folio · 考研 List 刷词" />
+    <meta property="og:description" content="面向考研人群的极简 List 刷词法移动端应用，支持四本独立词书、艾宾浩斯自动延后复习、分级熟记度与 Markdown 导出。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Folio" />
+    <!-- Relative so it resolves on any host. Most crawlers (Twitter, WeChat, Slack)
+         require an absolute URL — set og:url / og:image to the real deployment
+         origin when this ships somewhere public. -->
+    <meta property="og:image" content="/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Folio 品牌标识与「考研 List 刷词」定位说明" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/og-cover.png" />
+    <!-- Self-hosted variable fonts: the app must keep its editorial identity offline
+         (Android WebView / airplane mode). Chinese falls back to system PingFang /
+         HarmonyOS Sans, which are already high quality and avoid a ~200KB+ download. -->
+    <link rel="preload" href="/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/PlusJakartaSans.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="bg-[#ECEBE6] dark:bg-[#0B0D0C] text-[#14171A] dark:text-[#EAECEB] antialiased selection:bg-[#124938]/15 selection:text-[#0E3A2C]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

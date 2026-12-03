@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-badge-mastery" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+          <defs>
+            <linearGradient id="bd4-rim" x1="8%" y1="0%" x2="92%" y2="100%">
+              <stop offset="0%" stop-color="#FFF0C8"/>
+              <stop offset="38%" stop-color="#E8BC6D"/>
+              <stop offset="76%" stop-color="#C28E3E"/>
+              <stop offset="100%" stop-color="#8F6220"/>
+            </linearGradient>
+            <radialGradient id="bd4-enamel" cx="50%" cy="42%" r="64%">
+              <stop offset="0%" stop-color="#206B53"/>
+              <stop offset="56%" stop-color="#114031"/>
+              <stop offset="100%" stop-color="#072017"/>
+            </radialGradient>
+            <linearGradient id="bd4-gold-bright" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF0C4"/>
+              <stop offset="48%" stop-color="#E7BA6A"/>
+              <stop offset="100%" stop-color="#B88435"/>
+            </linearGradient>
+            <linearGradient id="bd4-page-l" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#EAE3D5"/>
+              <stop offset="75%" stop-color="#FDFBF7"/>
+              <stop offset="100%" stop-color="#DFD7C8"/>
+            </linearGradient>
+            <linearGradient id="bd4-page-r" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#DFD7C8"/>
+              <stop offset="25%" stop-color="#FDFBF7"/>
+              <stop offset="100%" stop-color="#EAE3D5"/>
+            </linearGradient>
+            <filter id="bd4-sh" x="-22%" y="-22%" width="144%" height="148%">
+              <feOffset dx="0" dy="14" in="SourceAlpha" result="off"/>
+              <feGaussianBlur stdDeviation="14" in="off" result="blur"/>
+              <feColorMatrix type="matrix" values="0 0 0 0 0.03  0 0 0 0 0.14  0 0 0 0 0.10  0 0 0 0.38 0" in="blur" result="sh"/>
+              <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <g filter="url(#bd4-sh)">
+            <!-- 藏书票独立复合外框：圆角正方 × 45° 旋转菱框（终极满格成就独有廓形） -->
+            <rect x="112" y="112" width="288" height="288" rx="46" fill="url(#bd4-rim)"/>
+            <rect x="112" y="112" width="288" height="288" rx="46" fill="url(#bd4-rim)" transform="rotate(45 256 256)"/>
+            <!-- 内部深墨绿精装八角底板 -->
+            <rect x="128" y="128" width="256" height="256" rx="36" fill="url(#bd4-enamel)" stroke="#8B5F20" stroke-width="2"/>
+            <rect x="128" y="128" width="256" height="256" rx="36" fill="url(#bd4-enamel)" transform="rotate(45 256 256)"/>
+            <circle cx="256" cy="256" r="144" fill="url(#bd4-enamel)"/>
+
+            <!-- JS 注入：360° 四象限实心满格流金环（象征 100% 熟记度满格！） -->
+            <g id="bd4-ring"><path d="M 268.1 130.6 A 126 126 0 0 1 381.4 243.9" fill="none" stroke="url(#bd4-gold-bright)" stroke-width="13" stroke-linecap="round"/><path d="M 268.1 130.6 A 126 126 0 0 1 381.4 243.9" fill="none" stroke="#FFF9E8" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/><path d="M 381.4 268.1 A 126 126 0 0 1 268.1 381.4" fill="none" stroke="url(#bd4-gold-bright)" stroke-width="13" stroke-linecap="round"/><path d="M 381.4 268.1 A 126 126 0 0 1 268.1 381.4" fill="none" stroke="#FFF9E8" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/><path d="M 243.9 381.4 A 126 126 0 0 1 130.6 268.1" fill="none" stroke="url(#bd4-gold-bright)" stroke-width="13" stroke-linecap="round"/><path d="M 243.9 381.4 A 126 126 0 0 1 130.6 268.1" fill="none" stroke="#FFF9E8" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/><path d="M 130.6 243.9 A 126 126 0 0 1 243.9 130.6" fill="none" stroke="url(#bd4-gold-bright)" stroke-width="13" stroke-linecap="round"/><path d="M 130.6 243.9 A 126 126 0 0 1 243.9 130.6" fill="none" stroke="#FFF9E8" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/><circle cx="256.0" cy="130.0" r="4" fill="#FFF2CE"/><circle cx="382.0" cy="256.0" r="4" fill="#FFF2CE"/><circle cx="256.0" cy="382.0" r="4" fill="#FFF2CE"/><circle cx="130.0" cy="256.0" r="4" fill="#FFF2CE"/></g>
+
+            <!-- 内核微细装饰金圈 -->
+            <circle cx="256" cy="256" r="108" fill="none" stroke="#F5D99B" stroke-opacity="0.28" stroke-width="1.5"/>
+
+            <!-- 顶冠：八芒典藏星冕（圆满登顶） -->
+            <g id="bd4-star"><path d="M 256.0 141.0 L 259.3 164.1 L 270.1 157.9 L 263.9 168.7 L 287.0 172.0 L 263.9 175.3 L 270.1 186.1 L 259.3 179.9 L 256.0 203.0 L 252.7 179.9 L 241.9 186.1 L 248.1 175.3 L 225.0 172.0 L 248.1 168.7 L 241.9 157.9 L 252.7 164.1 Z" fill="url(#bd4-gold-bright)"/><circle cx="256" cy="172" r="6" fill="#FFF6DC"/></g>
+
+            <!-- 中心主体：圆满摊开的精装典籍全书 -->
+            <g transform="translate(0, 12)">
+              <!-- 金色硬壳书封底托 -->
+              <path d="M 164 214 L 256 226 L 348 214 L 348 298 L 256 314 L 164 298 Z" fill="url(#bd4-gold-bright)"/>
+              <!-- 摊开左翼饱满书页 -->
+              <path d="M 172 204 C 202 198, 232 204, 256 218 L 256 302 C 232 288, 202 284, 172 290 Z" fill="url(#bd4-page-l)"/>
+              <!-- 摊开右翼饱满书页 -->
+              <path d="M 340 204 C 310 198, 280 204, 256 218 L 256 302 C 280 288, 310 284, 340 290 Z" fill="url(#bd4-page-r)"/>
+              <!-- 中缝装订脊阴影 -->
+              <line x1="256" y1="218" x2="256" y2="302" stroke="#9C7A42" stroke-opacity="0.55" stroke-width="2.2"/>
+              <!-- 书页微细版面线 -->
+              <path d="M 190 226 C 210 224, 228 228, 240 234" fill="none" stroke="#C5BCA9" stroke-width="3" stroke-linecap="round"/>
+              <path d="M 190 246 C 210 244, 228 248, 240 254" fill="none" stroke="#D1C9B8" stroke-width="3" stroke-linecap="round"/>
+              <path d="M 322 226 C 302 224, 284 228, 272 234" fill="none" stroke="#C5BCA9" stroke-width="3" stroke-linecap="round"/>
+              <path d="M 322 246 C 302 244, 284 248, 272 254" fill="none" stroke="#D1C9B8" stroke-width="3" stroke-linecap="round"/>
+            </g>
+
+            <!-- 底部三枚并列实心满格金钻（呼应 Folio 三态全部修成实心圆满） -->
+            <g fill="url(#bd4-gold-bright)">
+              <path d="M 228 336 L 236 344 L 228 352 L 220 344 Z"/>
+              <path d="M 256 332 L 266 342 L 256 352 L 246 342 Z"/>
+              <path d="M 284 336 L 292 344 L 284 352 L 276 344 Z"/>
+            </g>
+          </g>
+        </svg>

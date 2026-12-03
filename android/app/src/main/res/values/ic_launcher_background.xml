@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Adaptive-icon plate. Deep forest green sampled from the logo artwork so
+         the launcher icon reads as the same brand mark as the in-app SVG. -->
+    <color name="ic_launcher_background">#17322A</color>
+</resources>

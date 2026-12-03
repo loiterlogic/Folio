@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-badge-100" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+          <defs>
+            <linearGradient id="bd3-rim" x1="10%" y1="0%" x2="90%" y2="100%">
+              <stop offset="0%" stop-color="#FCE5B3"/>
+              <stop offset="42%" stop-color="#E2B261"/>
+              <stop offset="78%" stop-color="#BA8638"/>
+              <stop offset="100%" stop-color="#8C5F1F"/>
+            </linearGradient>
+            <radialGradient id="bd3-enamel" cx="50%" cy="40%" r="65%">
+              <stop offset="0%" stop-color="#216B53"/>
+              <stop offset="55%" stop-color="#134535"/>
+              <stop offset="100%" stop-color="#08231A"/>
+            </radialGradient>
+            <linearGradient id="bd3-ribbon" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0F3A2C"/>
+              <stop offset="50%" stop-color="#17523F"/>
+              <stop offset="100%" stop-color="#0B2A20"/>
+            </linearGradient>
+            <linearGradient id="bd3-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FCE4AF"/>
+              <stop offset="50%" stop-color="#E2B262"/>
+              <stop offset="100%" stop-color="#AD7C31"/>
+            </linearGradient>
+            <linearGradient id="bd3-leaf1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#EFE9DC"/>
+              <stop offset="50%" stop-color="#FDFBF7"/>
+              <stop offset="100%" stop-color="#F2ECE0"/>
+            </linearGradient>
+            <filter id="bd3-sh" x="-22%" y="-22%" width="144%" height="148%">
+              <feOffset dx="0" dy="14" in="SourceAlpha" result="off"/>
+              <feGaussianBlur stdDeviation="14" in="off" result="blur"/>
+              <feColorMatrix type="matrix" values="0 0 0 0 0.03  0 0 0 0 0.14  0 0 0 0 0.10  0 0 0 0.38 0" in="blur" result="sh"/>
+              <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <g filter="url(#bd3-sh)">
+            <!-- 下方垂落双翼丝带（高阶百日荣誉勋章专属） -->
+            <g>
+              <path d="M 192 340 L 246 348 L 222 464 L 188 438 L 154 456 Z" fill="url(#bd3-ribbon)" stroke="#D9A858" stroke-opacity="0.55" stroke-width="2"/>
+              <path d="M 187 360 L 164 446" stroke="#E8C078" stroke-opacity="0.38" stroke-width="2.5"/>
+              <path d="M 320 340 L 266 348 L 290 464 L 324 438 L 358 456 Z" fill="url(#bd3-ribbon)" stroke="#D9A858" stroke-opacity="0.55" stroke-width="2"/>
+              <path d="M 325 360 L 348 446" stroke="#E8C078" stroke-opacity="0.38" stroke-width="2.5"/>
+            </g>
+
+            <!-- 勋章主体略微上移至 (256, 224) 与下方丝带平衡 -->
+            <!-- JS 注入：16 瓣典藏大花边金框 -->
+            <g id="bd3-bezel"><path d="M 256.00 50.00 Q 272.97 51.70, 287.80 64.13 Q 303.08 68.80, 322.59 63.24 Q 337.61 71.31, 346.56 88.47 Q 358.89 98.63, 379.04 100.96 Q 389.83 114.17, 391.53 133.44 Q 399.03 147.55, 416.76 157.41 Q 421.68 173.74, 415.87 192.20 Q 417.40 208.10, 430.00 224.00 Q 428.30 240.97, 415.87 255.80 Q 411.20 271.08, 416.76 290.59 Q 408.69 305.61, 391.53 314.56 Q 381.37 326.89, 379.04 347.04 Q 365.83 357.83, 346.56 359.53 Q 332.45 367.03, 322.59 384.76 Q 306.26 389.68, 287.80 383.87 Q 271.90 385.40, 256.00 398.00 Q 239.03 396.30, 224.20 383.87 Q 208.92 379.20, 189.41 384.76 Q 174.39 376.69, 165.44 359.53 Q 153.11 349.37, 132.96 347.04 Q 122.17 333.83, 120.47 314.56 Q 112.97 300.45, 95.24 290.59 Q 90.32 274.26, 96.13 255.80 Q 94.60 239.90, 82.00 224.00 Q 83.70 207.03, 96.13 192.20 Q 100.80 176.92, 95.24 157.41 Q 103.31 142.39, 120.47 133.44 Q 130.63 121.11, 132.96 100.96 Q 146.17 90.17, 165.44 88.47 Q 179.55 80.97, 189.41 63.24 Q 205.74 58.32, 224.20 64.13 Q 240.10 62.60, 256.00 50.00 Z" fill="url(#bd3-rim)"/><path d="M 256.00 57.00 Q 272.29 58.64, 287.02 68.06 Q 301.92 72.61, 319.91 69.71 Q 334.33 77.46, 344.34 91.80 Q 356.36 101.71, 374.09 105.91 Q 384.45 118.59, 388.20 135.66 Q 395.52 149.42, 410.29 160.09 Q 415.01 175.76, 411.94 192.98 Q 413.44 208.49, 423.00 224.00 Q 421.36 240.29, 411.94 255.02 Q 407.39 269.92, 410.29 287.91 Q 402.54 302.33, 388.20 312.34 Q 378.29 324.36, 374.09 342.09 Q 361.41 352.45, 344.34 356.20 Q 330.58 363.52, 319.91 378.29 Q 304.24 383.01, 287.02 379.94 Q 271.51 381.44, 256.00 391.00 Q 239.71 389.36, 224.98 379.94 Q 210.08 375.39, 192.09 378.29 Q 177.67 370.54, 167.66 356.20 Q 155.64 346.29, 137.91 342.09 Q 127.55 329.41, 123.80 312.34 Q 116.48 298.58, 101.71 287.91 Q 96.99 272.24, 100.06 255.02 Q 98.56 239.51, 89.00 224.00 Q 90.64 207.71, 100.06 192.98 Q 104.61 178.08, 101.71 160.09 Q 109.46 145.67, 123.80 135.66 Q 133.71 123.64, 137.91 105.91 Q 150.59 95.55, 167.66 91.80 Q 181.42 84.48, 192.09 69.71 Q 207.76 64.99, 224.98 68.06 Q 240.49 66.56, 256.00 57.00 Z" fill="none" stroke="#FFF7E2" stroke-opacity="0.42" stroke-width="1.5"/></g>
+            <!-- 内层精铸金环与深墨绿珐琅底 -->
+            <circle cx="256" cy="224" r="148" fill="url(#bd3-enamel)" stroke="#8B5F20" stroke-width="2.8"/>
+            <!-- JS 注入：极克制 24 道微雕放射底纹 -->
+            <g id="bd3-rays"><line x1="314.0" y1="224.0" x2="386.0" y2="224.0" stroke="#E5B870" stroke-opacity="0.11" stroke-width="1.8"/><line x1="312.0" y1="239.0" x2="381.6" y2="257.6" stroke="#E5B870" stroke-opacity="0.055" stroke-width="1.1"/><line x1="306.2" y1="253.0" x2="368.6" y2="289.0" stroke="#E5B870" stroke-opacity="0.11" stroke-width="1.8"/><line x1="297.0" y1="265.0" x2="347.9" y2="315.9" stroke="#E5B870" stroke-opacity="0.055" stroke-width="1.1"/><line x1="285.0" y1="274.2" x2="321.0" y2="336.6" stroke="#E5B870" stroke-opacity="0.11" stroke-width="1.8"/><line x1="271.0" y1="280.0" x2="289.6" y2="349.6" stroke="#E5B870" stroke-opacity="0.055" stroke-width="1.1"/><line x1="256.0" y1="282.0" x2="256.0" y2="354.0" stroke="#E5B870" stroke-opacity="0.11" stroke-width="1.8"/><line x1="241.0" y1="280.0" x2="222.4" y2="349.6" stroke="#E5B870" stroke-opacity="0.055" stroke-width="1.1"/><line x1="227.0" y1="274.2" x2="191.0" y2="336.6" stroke="#E5B870" stroke-opacity="0.11" stroke-width="1.8"/><line x1="215.0" y1="265.0" x2="164.1" y2="315.9" stroke="#E5B870" stroke-opacity="0.055" stroke-width="1.1"/><line x1="205.8" y1="253.0" x2="143.4" y2="289.0" stroke="#E5B870" stroke-opacity="0.11" stroke-width="1.8"/><line x1="200.0" y1="239.0" x2="130.4" y2="257.6" stroke="#E5B870" stroke-opacity="0.055" stroke-width="1.1"/><line x1="198.0" y1="224.0" x2="126.0" y2="224.0" stroke="#E5B870" stroke-opacity="0.11" stroke-width="1.8"/><line x1="200.0" y1="209.0" x2="130.4" y2="190.4" stroke="#E5B870" stroke-opacity="0.055" stroke-width="1.1"/><line x1="205.8" y1="195.0" x2="143.4" y2="159.0" stroke="#E5B870" stroke-opacity="0.11" stroke-width="1.8"/><line x1="215.0" y1="183.0" x2="164.1" y2="132.1" stroke="#E5B870" stroke-opacity="0.055" stroke-width="1.1"/><line x1="227.0" y1="173.8" x2="191.0" y2="111.4" stroke="#E5B870" stroke-opacity="0.11" stroke-width="1.8"/><line x1="241.0" y1="168.0" x2="222.4" y2="98.4" stroke="#E5B870" stroke-opacity="0.055" stroke-width="1.1"/><line x1="256.0" y1="166.0" x2="256.0" y2="94.0" stroke="#E5B870" stroke-opacity="0.11" stroke-width="1.8"/><line x1="271.0" y1="168.0" x2="289.6" y2="98.4" stroke="#E5B870" stroke-opacity="0.055" stroke-width="1.1"/><line x1="285.0" y1="173.8" x2="321.0" y2="111.4" stroke="#E5B870" stroke-opacity="0.11" stroke-width="1.8"/><line x1="297.0" y1="183.0" x2="347.9" y2="132.1" stroke="#E5B870" stroke-opacity="0.055" stroke-width="1.1"/><line x1="306.2" y1="195.0" x2="368.6" y2="159.0" stroke="#E5B870" stroke-opacity="0.11" stroke-width="1.8"/><line x1="312.0" y1="209.0" x2="381.6" y2="190.4" stroke="#E5B870" stroke-opacity="0.055" stroke-width="1.1"/></g>
+            <circle cx="256" cy="224" r="136" fill="none" stroke="#F0CE8C" stroke-opacity="0.38" stroke-width="1.6"/>
+
+            <!-- JS 注入：全环双侧完整月桂花冠 -->
+            <g id="bd3-laurel"><path d="M 231.5 339.4 A 118 118 0 0 1 204.3 117.9" fill="none" stroke="url(#bd3-gold)" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/><g transform="translate(219.1, 336.1) rotate(-187.8)"><path d="M 0 0 Q 8.1 -5.3, 16.3 0 Q 8.1 5.3, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(219.1, 336.1) rotate(-135.8)"><path d="M 0 0 Q 8.1 -5.3, 16.3 0 Q 8.1 5.3, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(186.7, 319.5) rotate(-170.0)"><path d="M 0 0 Q 8.9 -5.8, 17.8 0 Q 8.9 5.8, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(186.7, 319.5) rotate(-118.0)"><path d="M 0 0 Q 8.9 -5.8, 17.8 0 Q 8.9 5.8, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(160.9, 293.8) rotate(-152.3)"><path d="M 0 0 Q 9.5 -6.2, 19.0 0 Q 9.5 6.2, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(160.9, 293.8) rotate(-100.3)"><path d="M 0 0 Q 9.5 -6.2, 19.0 0 Q 9.5 6.2, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(144.1, 261.5) rotate(-134.5)"><path d="M 0 0 Q 9.8 -6.4, 19.7 0 Q 9.8 6.4, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(144.1, 261.5) rotate(-82.5)"><path d="M 0 0 Q 9.8 -6.4, 19.7 0 Q 9.8 6.4, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(138.0, 225.6) rotate(-116.8)"><path d="M 0 0 Q 9.9 -6.4, 19.8 0 Q 9.9 6.4, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(138.0, 225.6) rotate(-64.8)"><path d="M 0 0 Q 9.9 -6.4, 19.8 0 Q 9.9 6.4, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(143.1, 189.6) rotate(-99.0)"><path d="M 0 0 Q 9.6 -6.2, 19.2 0 Q 9.6 6.2, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(143.1, 189.6) rotate(-47.0)"><path d="M 0 0 Q 9.6 -6.2, 19.2 0 Q 9.6 6.2, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(159.0, 156.8) rotate(-81.3)"><path d="M 0 0 Q 9.1 -5.9, 18.2 0 Q 9.1 5.9, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(159.0, 156.8) rotate(-29.3)"><path d="M 0 0 Q 9.1 -5.9, 18.2 0 Q 9.1 5.9, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(184.1, 130.4) rotate(-63.5)"><path d="M 0 0 Q 8.4 -5.4, 16.8 0 Q 8.4 5.4, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(184.1, 130.4) rotate(-11.5)"><path d="M 0 0 Q 8.4 -5.4, 16.8 0 Q 8.4 5.4, 0 0 Z" fill="url(#bd3-gold)"/></g><path d="M 280.5 339.4 A 118 118 0 0 0 307.7 117.9" fill="none" stroke="url(#bd3-gold)" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/><g transform="translate(292.9, 336.1) rotate(-44.2)"><path d="M 0 0 Q 8.1 -5.3, 16.3 0 Q 8.1 5.3, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(292.9, 336.1) rotate(7.8)"><path d="M 0 0 Q 8.1 -5.3, 16.3 0 Q 8.1 5.3, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(325.3, 319.5) rotate(-62.0)"><path d="M 0 0 Q 8.9 -5.8, 17.8 0 Q 8.9 5.8, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(325.3, 319.5) rotate(-10.0)"><path d="M 0 0 Q 8.9 -5.8, 17.8 0 Q 8.9 5.8, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(351.1, 293.8) rotate(-79.7)"><path d="M 0 0 Q 9.5 -6.2, 19.0 0 Q 9.5 6.2, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(351.1, 293.8) rotate(-27.7)"><path d="M 0 0 Q 9.5 -6.2, 19.0 0 Q 9.5 6.2, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(367.9, 261.5) rotate(-97.5)"><path d="M 0 0 Q 9.8 -6.4, 19.7 0 Q 9.8 6.4, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(367.9, 261.5) rotate(-45.5)"><path d="M 0 0 Q 9.8 -6.4, 19.7 0 Q 9.8 6.4, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(374.0, 225.6) rotate(-115.2)"><path d="M 0 0 Q 9.9 -6.4, 19.8 0 Q 9.9 6.4, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(374.0, 225.6) rotate(-63.2)"><path d="M 0 0 Q 9.9 -6.4, 19.8 0 Q 9.9 6.4, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(368.9, 189.6) rotate(-133.0)"><path d="M 0 0 Q 9.6 -6.2, 19.2 0 Q 9.6 6.2, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(368.9, 189.6) rotate(-81.0)"><path d="M 0 0 Q 9.6 -6.2, 19.2 0 Q 9.6 6.2, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(353.0, 156.8) rotate(-150.7)"><path d="M 0 0 Q 9.1 -5.9, 18.2 0 Q 9.1 5.9, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(353.0, 156.8) rotate(-98.7)"><path d="M 0 0 Q 9.1 -5.9, 18.2 0 Q 9.1 5.9, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(327.9, 130.4) rotate(-168.5)"><path d="M 0 0 Q 8.4 -5.4, 16.8 0 Q 8.4 5.4, 0 0 Z" fill="url(#bd3-gold)"/></g><g transform="translate(327.9, 130.4) rotate(-116.5)"><path d="M 0 0 Q 8.4 -5.4, 16.8 0 Q 8.4 5.4, 0 0 Z" fill="url(#bd3-gold)"/></g><path d="M 256 333.4 L 262 339.4 L 256 345.4 L 250 339.4 Z" fill="url(#bd3-gold)"/></g>
+            <!-- 12 点钟冠顶四芒金星 -->
+            <path d="M 256 98 C 260 112, 266 118, 280 122 C 266 126, 260 132, 256 146 C 252 132, 246 126, 232 122 C 246 118, 252 112, 256 98 Z" fill="url(#bd3-gold)"/>
+
+            <!-- 中心主体：三重翻动书叶 + 金色精装书脊（1 页 → 2 页 → 3 页大成） -->
+            <g transform="translate(0, 6)">
+              <!-- 左侧沉淀书页 -->
+              <path d="M 256 184 C 232 172, 206 168, 184 167 L 184 264 C 206 265, 232 269, 256 282 Z" fill="#DFD8CA"/>
+              <!-- 右侧第 3 层（远景翻页） -->
+              <path d="M 256 184 C 280 172, 306 168, 328 167 L 328 264 C 306 265, 280 269, 256 282 Z" fill="#F5F1E8" fill-opacity="0.34"/>
+              <!-- 右侧第 2 层（中景翻页） -->
+              <path d="M 256 184 C 274 166, 294 156, 312 152 L 312 249 C 294 253, 274 263, 256 282 Z" fill="#F5F1E8" fill-opacity="0.68"/>
+              <!-- 右侧第 1 层（前景主翻页） -->
+              <path d="M 256 184 C 268 164, 280 148, 292 140 L 292 237 C 280 245, 268 261, 256 282 Z" fill="url(#bd3-leaf1)"/>
+              <!-- 中央流金装订书脊 -->
+              <rect x="252.5" y="182" width="7" height="102" rx="3.5" fill="url(#bd3-gold)"/>
+            </g>
+          </g>
+        </svg>

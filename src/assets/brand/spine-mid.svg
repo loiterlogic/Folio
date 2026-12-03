@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-spine-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+              <defs>
+                <linearGradient id="sp2-pri" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#1A5945"/>
+                  <stop offset="100%" stop-color="#0E3629"/>
+                </linearGradient>
+                <linearGradient id="sp2-acc" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#EFC985"/>
+                  <stop offset="100%" stop-color="#C69546"/>
+                </linearGradient>
+              </defs>
+              <!-- 双层柔弧折页：严格位于 x:41..150, y:47..147 -->
+              <path class="sp-primary" d="M 45 65 C 75 51, 112 45.5, 145 48 Q 150 48.5, 150 53.5 L 150 76.5 Q 150 81.5, 145 82 C 112 79.5, 75 85, 45 99 Q 41 100.5, 41 96 L 41 69.5 Q 41 66.5, 45 65 Z" fill="url(#sp2-pri)"/>
+              <path class="sp-accent" d="M 45 113 C 75 99, 112 93.5, 145 96 Q 150 96.5, 150 101.5 L 150 123.5 Q 150 128.5, 145 129 C 112 126.5, 75 132, 45 146 Q 41 147.5, 41 143 L 41 117.5 Q 41 114.5, 45 113 Z" fill="url(#sp2-acc)"/>
+            </svg>

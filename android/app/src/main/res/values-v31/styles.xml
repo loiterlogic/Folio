@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Android 12+ splash screen.
+         Pre-12 uses the full-bleed @drawable/splash PNG set; from API 31 the system
+         draws windowSplashScreenAnimatedIcon on a flat background instead, so the
+         launcher icon is reused as the animated icon to keep one brand mark. -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/folioPaper</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="windowSplashScreenAnimationDuration">200</item>
+    </style>
+
+</resources>

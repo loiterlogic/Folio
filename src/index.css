@@ -1,0 +1,647 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Self-hosted variable fonts (latin subset, ~64KB total). Keeping these in the
+   bundle is what makes the editorial serif survive offline / in the Android
+   WebView; a CDN link silently degrades the whole visual identity on a plane. */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/Fraunces.woff2") format("woff2-variations"),
+       url("/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/PlusJakartaSans.woff2") format("woff2-variations"),
+       url("/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Chinese serif for the display voice.
+   Fraunces only covers Latin, so every Chinese heading currently falls back to
+   the sans system face and loses the editorial contrast the design depends on.
+   This is a subset of Noto Serif CJK SC carrying exactly the ~700 Han characters
+   the UI uses, which keeps it at ~350KB instead of ~9MB for the full family.
+   Re-generate after adding new Chinese copy: scripts/subset-cjk-serif.py */
+@font-face {
+  font-family: "Folio Serif SC";
+  src: url("/fonts/NotoSerifSC-subset.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2E80-2FDF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF,
+    U+F900-FAFF, U+FF00-FFEF;
+}
+
+@layer base {
+  :root {
+    --font-display: "Fraunces", "Folio Serif SC", Georgia, "Songti SC", serif;
+    /* Body Chinese stays on the platform's own premium CJK face (PingFang /
+       HarmonyOS Sans) — a sans webfont would add ~200KB for no gain. */
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC",
+      "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    background-color: #E9E8E2;
+    color: #161918;
+  }
+
+  html.dark {
+    background-color: #0B0D0C;
+    color: #EAECEB;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+}
+
+/* Reserved strictly for pure Latin brand wordmark, List numbers & standalone big numerals */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  /* Fraunces' soft/wonk axes are ignored by the CJK face; harmless there. */
+  font-variation-settings: "SOFT" 30, "WONK" 0;
+}
+
+/* Editorial section voice: serif Chinese heading over a tracked sans kicker.
+   Both classes exist so screens stop hand-rolling font sizes per section. */
+.folio-section-title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 22, "WONK" 0;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.folio-kicker {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Clean proportional sans with tabular alignment — zero geeky slashed zeros */
+.font-num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv05" 1;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial Dictionary Headword Typography (Serif vs Sans preference) */
+html[data-word-font="serif"] .folio-word-text {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 18, "WONK" 0;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.012em;
+}
+
+html[data-word-font="sans"] .folio-word-text {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+}
+
+/* Warm Paper × Scholarly Pine surfaces (single-level refined elevation) */
+.folio-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(22, 25, 24, 0.055);
+  box-shadow:
+    0 1px 2px rgba(15, 28, 22, 0.03),
+    0 6px 18px -12px rgba(15, 28, 22, 0.08);
+}
+
+.dark .folio-card {
+  background-color: #161A18;
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+}
+
+/* Unified segmented control track & active thumb */
+.folio-segment-track {
+  background-color: rgba(22, 25, 24, 0.052);
+  border-radius: 14px;
+  padding: 3px;
+}
+
+.dark .folio-segment-track {
+  background-color: rgba(255, 255, 255, 0.055);
+}
+
+.folio-segment-active {
+  background-color: #FFFFFF;
+  border-radius: 11px;
+  box-shadow:
+    0 1px 3px rgba(15, 28, 22, 0.08),
+    0 0.5px 1px rgba(15, 28, 22, 0.04);
+}
+
+.dark .folio-segment-active {
+  background-color: #242B28;
+  border-radius: 11px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+/* Serene Warm Frosted Paper Veil (replaces noisy hatched dashed placeholders) */
+/* Covered-paper veil. Deliberately has NO border, NO rounded chip and NO
+   centering: the masked state must read as "content resting under a sheet of
+   paper", not as an empty input box waiting to be filled. */
+/* Grain sheet laid over the blurred meaning text. No fill and no border: the
+   row keeps its own paper colour and only gains a faint diagonal tooth, so a
+   masked row reads as "text resting under a sheet", never as an empty input. */
+.folio-mask-grain {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(18, 73, 56, 0.022) 0px,
+    rgba(18, 73, 56, 0.022) 1px,
+    transparent 1px,
+    transparent 8px
+  );
+}
+
+.dark .folio-mask-grain {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.018) 0px,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 9px
+  );
+}
+
+/* Keeps the two-column list on a predictable rhythm: long meanings are clamped
+   so row heights stop sawtoothing between 57 / 62 / 83px. */
+.folio-meaning-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+html[data-font-size="large"] .folio-meaning-clamp {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+/* Hardcover Folio Hero Depth.
+   The default is a pure-CSS gradient stack: it is what the agent's passage card
+   and the pre-decode paint use. */
+.folio-book-cover {
+  background:
+    radial-gradient(110% 90% at 96% 4%, rgba(164, 223, 197, 0.14) 0%, rgba(164, 223, 197, 0) 58%),
+    linear-gradient(155deg, #154c3b 0%, #103d2f 54%, #0b2c22 100%);
+  box-shadow:
+    0 16px 34px -18px rgba(10, 44, 34, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.dark .folio-book-cover {
+  background:
+    radial-gradient(110% 90% at 96% 4%, rgba(110, 196, 159, 0.12) 0%, rgba(110, 196, 159, 0) 58%),
+    linear-gradient(155deg, #1a3a2e 0%, #142e24 56%, #0f231b 100%);
+  box-shadow:
+    0 14px 32px -18px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* Home hero card: same plate, but with the rendered bookcloth artwork on top.
+   The artwork is 2400×1536 (25:16), exactly the card's aspect, so `cover` never
+   crops the sculpted swells out of frame. A vertical scrim keeps white text above
+   4.5:1 even where the blind-deboss highlight is brightest — measured worst pixel
+   is 8.4:1 before the scrim, so the scrim is mostly about the button row. */
+.folio-book-cover--art {
+  background: #0b2c22;
+}
+
+.folio-book-cover__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.folio-book-cover--art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 44, 34, 0.04) 0%,
+    rgba(11, 44, 34, 0.18) 56%,
+    rgba(10, 40, 31, 0.42) 100%
+  );
+}
+
+/* In the dark theme the page behind the card is near-black, so the same artwork
+   would read as a glowing panel. Deepen the scrim to keep the card sitting at the
+   same perceived height as the surrounding surfaces. */
+.dark .folio-book-cover--art::after {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 20, 15, 0.30) 0%,
+    rgba(6, 20, 15, 0.42) 56%,
+    rgba(5, 16, 12, 0.60) 100%
+  );
+}
+
+
+/* Large font preference for word study rows */
+html[data-font-size="large"] .folio-word-text {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+html[data-font-size="large"][data-word-font="serif"] .folio-word-text {
+  font-size: 19.5px;
+  line-height: 1.26;
+}
+
+html[data-font-size="large"] .folio-meaning-text {
+  font-size: 15px;
+  line-height: 1.56;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* The tray follows pointer movement without animating every intermediate sample. */
+.folio-word-row {
+  touch-action: pan-y pinch-zoom;
+}
+
+.folio-word-tray {
+  transform: translateX(var(--word-tray-offset, var(--word-tray-rest, 100%)));
+  transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.folio-word-row[data-swiped="true"] {
+  --word-tray-rest: 0px;
+}
+
+.folio-word-row[data-dragging] .folio-word-tray {
+  transition: none;
+  will-change: transform;
+}
+
+/* Micro-interactions favor transform and opacity over layout or blur animation. */
+@keyframes bump-pop {
+  0% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-bump {
+  animation: bump-pop 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes float-plus-one {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 4px, 0) scale(0.85);
+  }
+  25% {
+    opacity: 1;
+    transform: translate3d(-50%, -6px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -18px, 0) scale(0.96);
+  }
+}
+
+.animate-float-plus {
+  animation: float-plus-one 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sound-bar-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.folio-sound-bar {
+  transform-origin: center bottom;
+  animation: sound-bar-pulse 420ms ease-in-out infinite;
+}
+
+@keyframes celebrate-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-celebrate {
+  animation: celebrate-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes check-draw {
+  0% {
+    stroke-dashoffset: 26;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-check-draw {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+  animation: check-draw 340ms cubic-bezier(0.16, 1, 0.3, 1) 80ms forwards;
+}
+
+@keyframes folio-celebrate-badge {
+  0% { transform: scale(0.6); }
+  55% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+@keyframes folio-celebrate-halo {
+  0% { opacity: 0; transform: scale(0.78); }
+  30% { opacity: 0.65; }
+  100% { opacity: 0; transform: scale(1.55); }
+}
+
+@keyframes folio-celebrate-spark {
+  0% { opacity: 0; transform: translate(-5px, 5px) scale(0.35) rotate(-20deg); }
+  52% { opacity: 1; transform: translate(1px, -1px) scale(1.1) rotate(8deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+.folio-celebrate-badge {
+  animation: folio-celebrate-badge 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.folio-celebrate-halo {
+  animation: folio-celebrate-halo 560ms ease-out 90ms both;
+}
+
+.folio-celebrate-spark {
+  animation: folio-celebrate-spark 450ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+/* Tailwind v4 expresses `-translate-x-1/2` through the standalone `translate`
+   property, not `transform`. Animating `transform` here would stack a second
+   -50% and push the toast off-centre, so this keyframe drives `translate`
+   (which already carries the -50% X from the utility class) plus `scale`. */
+@keyframes toast-rise {
+  0% {
+    opacity: 0;
+    translate: -50% 8px;
+    scale: 0.98;
+  }
+  100% {
+    opacity: 1;
+    translate: -50% 0;
+    scale: 1;
+  }
+}
+
+.animate-toast-in {
+  animation: toast-rise 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Opacity-only on purpose. A transform here (even translate3d(0,0,0) in the
+   final keyframe, which `animation-fill-mode: both` keeps applied forever)
+   turns the view root into a containing block, so every `position: fixed`
+   sheet rendered inside it escapes the viewport. Filter / export / book-picker
+   sheets all broke that way. */
+@keyframes page-soft-enter {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-page-enter {
+  animation: page-soft-enter 120ms ease-out;
+}
+
+/* The view root stays opacity-only (see above), so the depth comes from the
+   content blocks instead: each direct child of <main> rises in on a short
+   stagger for its first three blocks. `backwards` fill is deliberate — after the animation the element
+   returns to its natural state with NO residual transform, which is what keeps
+   `position: fixed` sheets inside those blocks pinned to the viewport. */
+@keyframes block-soft-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-page-enter main > :nth-child(-n + 3) {
+  animation: block-soft-enter 180ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animate-page-enter main > :nth-child(2) { animation-delay: 20ms; }
+.animate-page-enter main > :nth-child(3) { animation-delay: 40ms; }
+
+/* Boot screen: the wordmark breathes instead of a bare loading sentence. */
+@keyframes logo-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-logo-breathe {
+  animation: logo-breathe 1800ms ease-in-out infinite;
+}
+
+/* Wrong quiz answer: a short lateral knuckle-rap, not a wobble. */
+@keyframes shake-x {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  55% {
+    transform: translate3d(4px, 0, 0);
+  }
+  80% {
+    transform: translate3d(-2px, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-shake {
+  animation: shake-x 180ms ease-in-out;
+}
+
+/* Only the first few newly paged-in rows animate; the rest are ready immediately. */
+@keyframes row-fade-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-row-enter {
+  /* `backwards`, not `both`: once the row lands it must keep NO transform, or
+     every row would become a containing block for its own fixed children. */
+  animation: row-fade-in 220ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Toast exit: mirrors the entrance, driven through `translate`/`scale` so the
+   `-translate-x-1/2` utility keeps the horizontal centring. */
+@keyframes toast-fade {
+  0% {
+    opacity: 1;
+    translate: -50% 0;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: -50% 4px;
+    scale: 0.98;
+  }
+}
+
+.animate-toast-out {
+  animation: toast-fade 160ms ease-in both;
+}
+
+/* Theme cross-fade. Browsers without the View Transitions API simply skip it. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bump,
+  .animate-float-plus,
+  .folio-sound-bar,
+  .animate-celebrate,
+  .animate-check-draw,
+  .folio-celebrate-badge,
+  .folio-celebrate-spark,
+  .animate-page-enter,
+  .animate-toast-in,
+  .animate-toast-out,
+  .animate-logo-breathe,
+  .animate-shake,
+  .animate-row-enter,
+  .animate-page-enter main > * {
+    animation: none !important;
+  }
+  .animate-check-draw {
+    stroke-dashoffset: 0;
+  }
+  .folio-celebrate-halo {
+    display: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* A4 Print Layout Rules */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    min-height: auto !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-shell {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+  }
+
+  .print-a4-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 18px !important;
+    row-gap: 0 !important;
+  }
+
+  .print-a4-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

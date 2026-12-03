@@ -1,0 +1,6 @@
+{
+  "name": "词单 · 考研 List 刷词",
+  "description": "面向考研人群的极简 List 刷词法移动端应用，支持四本独立词书、艾宾浩斯自动延后复习、分级熟记度与 Markdown 导出。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

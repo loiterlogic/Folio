@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# AI Studio scratch artifacts
+.aistudio/
+
+# Build outputs (use GitHub Releases for APKs)
+release/

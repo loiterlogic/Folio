@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-badge-30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+          <defs>
+            <linearGradient id="bd2-rim" x1="12%" y1="0%" x2="88%" y2="100%">
+              <stop offset="0%" stop-color="#F2D295"/>
+              <stop offset="48%" stop-color="#D7A75A"/>
+              <stop offset="100%" stop-color="#9E712D"/>
+            </linearGradient>
+            <radialGradient id="bd2-enamel" cx="38%" cy="28%" r="76%">
+              <stop offset="0%" stop-color="#1E634D"/>
+              <stop offset="56%" stop-color="#124334"/>
+              <stop offset="100%" stop-color="#09261D"/>
+            </radialGradient>
+            <linearGradient id="bd2-paper-top" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#EAE4D8"/>
+              <stop offset="45%" stop-color="#FDFBF7"/>
+              <stop offset="100%" stop-color="#F0E9DC"/>
+            </linearGradient>
+            <linearGradient id="bd2-paper-bot" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#CFC8B9"/>
+              <stop offset="50%" stop-color="#E8E1D3"/>
+              <stop offset="100%" stop-color="#D7CFC0"/>
+            </linearGradient>
+            <linearGradient id="bd2-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F6DA9F"/>
+              <stop offset="52%" stop-color="#DFB164"/>
+              <stop offset="100%" stop-color="#B08036"/>
+            </linearGradient>
+            <filter id="bd2-sh" x="-22%" y="-22%" width="144%" height="148%">
+              <feOffset dx="0" dy="14" in="SourceAlpha" result="off"/>
+              <feGaussianBlur stdDeviation="14" in="off" result="blur"/>
+              <feColorMatrix type="matrix" values="0 0 0 0 0.03  0 0 0 0 0.14  0 0 0 0 0.10  0 0 0 0.36 0" in="blur" result="sh"/>
+              <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <g filter="url(#bd2-sh)">
+            <!-- JS 注入：12 棱复古印章花边外圈 -->
+            <g id="bd2-bezel"><path d="M 256.00 70.00 Q 280.16 72.51, 301.29 86.96 Q 322.63 95.13, 349.00 94.92 Q 368.66 109.17, 379.74 132.26 Q 394.14 150.00, 417.08 163.00 Q 426.98 185.18, 425.04 210.71 Q 428.64 233.27, 442.00 256.00 Q 439.49 280.16, 425.04 301.29 Q 416.87 322.63, 417.08 349.00 Q 402.83 368.66, 379.74 379.74 Q 362.00 394.14, 349.00 417.08 Q 326.82 426.98, 301.29 425.04 Q 278.73 428.64, 256.00 442.00 Q 231.84 439.49, 210.71 425.04 Q 189.37 416.87, 163.00 417.08 Q 143.34 402.83, 132.26 379.74 Q 117.86 362.00, 94.92 349.00 Q 85.02 326.82, 86.96 301.29 Q 83.36 278.73, 70.00 256.00 Q 72.51 231.84, 86.96 210.71 Q 95.13 189.37, 94.92 163.00 Q 109.17 143.34, 132.26 132.26 Q 150.00 117.86, 163.00 94.92 Q 185.18 85.02, 210.71 86.96 Q 233.27 83.36, 256.00 70.00 Z" fill="url(#bd2-rim)"/><path d="M 256.00 76.00 Q 279.38 78.43, 300.26 90.83 Q 321.11 98.81, 346.00 100.12 Q 365.03 113.91, 376.92 135.08 Q 390.99 152.42, 411.88 166.00 Q 421.47 187.46, 421.17 211.74 Q 424.69 233.79, 436.00 256.00 Q 433.57 279.38, 421.17 300.26 Q 413.19 321.11, 411.88 346.00 Q 398.09 365.03, 376.92 376.92 Q 359.58 390.99, 346.00 411.88 Q 324.54 421.47, 300.26 421.17 Q 278.21 424.69, 256.00 436.00 Q 232.62 433.57, 211.74 421.17 Q 190.89 413.19, 166.00 411.88 Q 146.97 398.09, 135.08 376.92 Q 121.01 359.58, 100.12 346.00 Q 90.53 324.54, 90.83 300.26 Q 87.31 278.21, 76.00 256.00 Q 78.43 232.62, 90.83 211.74 Q 98.81 190.89, 100.12 166.00 Q 113.91 146.97, 135.08 135.08 Q 152.42 121.01, 166.00 100.12 Q 187.46 90.53, 211.74 90.83 Q 233.79 87.31, 256.00 76.00 Z" fill="none" stroke="#FFF5DD" stroke-opacity="0.35" stroke-width="1.6"/></g>
+            <!-- 内层精铸金圈与深墨绿珐琅底 -->
+            <circle cx="256" cy="256" r="160" fill="url(#bd2-enamel)" stroke="#8F6424" stroke-width="2.5"/>
+            <circle cx="256" cy="256" r="147" fill="none" stroke="#E5B870" stroke-opacity="0.35" stroke-width="1.8"/>
+
+            <!-- JS 注入：下半环对称暖金月桂叶托举 -->
+            <g id="bd2-laurel"><path d="M 226.0 376.3 A 124 124 0 0 1 132.7 243.0" fill="none" stroke="url(#bd2-gold)" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/><g transform="translate(214.1, 372.7) rotate(-186.3)"><path d="M 0 0 Q 8.5 -5.6, 17.1 0 Q 8.5 5.6, 0 0 Z" fill="url(#bd2-gold)"/></g><g transform="translate(214.1, 372.7) rotate(-134.3)"><path d="M 0 0 Q 8.5 -5.6, 17.1 0 Q 8.5 5.6, 0 0 Z" fill="url(#bd2-gold)"/></g><g transform="translate(182.9, 356.1) rotate(-169.9)"><path d="M 0 0 Q 9.6 -6.3, 19.3 0 Q 9.6 6.3, 0 0 Z" fill="url(#bd2-gold)"/></g><g transform="translate(182.9, 356.1) rotate(-117.9)"><path d="M 0 0 Q 9.6 -6.3, 19.3 0 Q 9.6 6.3, 0 0 Z" fill="url(#bd2-gold)"/></g><g transform="translate(157.6, 331.4) rotate(-153.5)"><path d="M 0 0 Q 10.2 -6.6, 20.3 0 Q 10.2 6.6, 0 0 Z" fill="url(#bd2-gold)"/></g><g transform="translate(157.6, 331.4) rotate(-101.5)"><path d="M 0 0 Q 10.2 -6.6, 20.3 0 Q 10.2 6.6, 0 0 Z" fill="url(#bd2-gold)"/></g><g transform="translate(140.3, 300.6) rotate(-137.1)"><path d="M 0 0 Q 9.9 -6.4, 19.7 0 Q 9.9 6.4, 0 0 Z" fill="url(#bd2-gold)"/></g><g transform="translate(140.3, 300.6) rotate(-85.1)"><path d="M 0 0 Q 9.9 -6.4, 19.7 0 Q 9.9 6.4, 0 0 Z" fill="url(#bd2-gold)"/></g><g transform="translate(132.4, 266.1) rotate(-120.7)"><path d="M 0 0 Q 8.9 -5.8, 17.8 0 Q 8.9 5.8, 0 0 Z" fill="url(#bd2-gold)"/></g><g transform="translate(132.4, 266.1) rotate(-68.7)"><path d="M 0 0 Q 8.9 -5.8, 17.8 0 Q 8.9 5.8, 0 0 Z" fill="url(#bd2-gold)"/></g><path d="M 286.0 376.3 A 124 124 0 0 0 379.3 243.0" fill="none" stroke="url(#bd2-gold)" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/><g transform="translate(297.9, 372.7) rotate(-45.7)"><path d="M 0 0 Q 8.5 -5.6, 17.1 0 Q 8.5 5.6, 0 0 Z" fill="url(#bd2-gold)"/></g><g transform="translate(297.9, 372.7) rotate(6.3)"><path d="M 0 0 Q 8.5 -5.6, 17.1 0 Q 8.5 5.6, 0 0 Z" fill="url(#bd2-gold)"/></g><g transform="translate(329.1, 356.1) rotate(-62.1)"><path d="M 0 0 Q 9.6 -6.3, 19.3 0 Q 9.6 6.3, 0 0 Z" fill="url(#bd2-gold)"/></g><g transform="translate(329.1, 356.1) rotate(-10.1)"><path d="M 0 0 Q 9.6 -6.3, 19.3 0 Q 9.6 6.3, 0 0 Z" fill="url(#bd2-gold)"/></g><g transform="translate(354.4, 331.4) rotate(-78.5)"><path d="M 0 0 Q 10.2 -6.6, 20.3 0 Q 10.2 6.6, 0 0 Z" fill="url(#bd2-gold)"/></g><g transform="translate(354.4, 331.4) rotate(-26.5)"><path d="M 0 0 Q 10.2 -6.6, 20.3 0 Q 10.2 6.6, 0 0 Z" fill="url(#bd2-gold)"/></g><g transform="translate(371.7, 300.6) rotate(-94.9)"><path d="M 0 0 Q 9.9 -6.4, 19.7 0 Q 9.9 6.4, 0 0 Z" fill="url(#bd2-gold)"/></g><g transform="translate(371.7, 300.6) rotate(-42.9)"><path d="M 0 0 Q 9.9 -6.4, 19.7 0 Q 9.9 6.4, 0 0 Z" fill="url(#bd2-gold)"/></g><g transform="translate(379.6, 266.1) rotate(-111.3)"><path d="M 0 0 Q 8.9 -5.8, 17.8 0 Q 8.9 5.8, 0 0 Z" fill="url(#bd2-gold)"/></g><g transform="translate(379.6, 266.1) rotate(-59.3)"><path d="M 0 0 Q 8.9 -5.8, 17.8 0 Q 8.9 5.8, 0 0 Z" fill="url(#bd2-gold)"/></g><path d="M 256 370.3 L 262 376.3 L 256 382.3 L 250 376.3 Z" fill="url(#bd2-gold)"/></g>
+
+            <!-- 中心上部：弯月与四芒星（月度周期 30 天象征） -->
+            <path d="M 262 152 A 28 28 0 1 0 288 188 A 22 22 0 1 1 262 152 Z" fill="url(#bd2-gold)"/>
+            <path d="M 284 150 C 286 157, 289 160, 296 162 C 289 164, 286 167, 284 174 C 282 167, 279 164, 272 162 C 279 160, 282 157, 284 150 Z" fill="#F8E2B0"/>
+
+            <!-- 中心主体：双层叠放柔弧书页（呼应 Logo 1，等级由 1 页升为 2 页） -->
+            <path d="M 184 268 C 224 250, 278 242, 326 246 Q 332 247, 332 254 L 332 284 Q 332 291, 326 292 C 278 288, 224 296, 184 314 Q 178 316, 178 309 L 178 275 Q 178 270, 184 268 Z" fill="url(#bd2-paper-bot)"/>
+            <path d="M 184 220 C 224 202, 278 194, 326 198 Q 332 199, 332 206 L 332 238 Q 332 245, 326 246 C 278 242, 224 250, 184 268 Q 178 270, 178 263 L 178 227 Q 178 222, 184 220 Z" fill="url(#bd2-paper-top)"/>
+            <path d="M 186 222 C 224 204.5, 278 196.5, 325 200.2" fill="none" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </svg>

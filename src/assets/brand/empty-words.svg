@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-words" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320">
+            <defs>
+              <radialGradient id="p4-aura" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#154C3B" stop-opacity="0.075"/>
+                <stop offset="70%" stop-color="#154C3B" stop-opacity="0.025"/>
+                <stop offset="100%" stop-color="#154C3B" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="p4-ground" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0B2C22" stop-opacity="0.16"/>
+                <stop offset="65%" stop-color="#0B2C22" stop-opacity="0.05"/>
+                <stop offset="100%" stop-color="#0B2C22" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="p4-cover" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#195744"/>
+                <stop offset="55%" stop-color="#124234"/>
+                <stop offset="100%" stop-color="#0B2C22"/>
+              </linearGradient>
+              <linearGradient id="p4-paper" x1="0%" y1="0%" x2="88%" y2="100%">
+                <stop offset="0%" stop-color="#FDFBF7"/>
+                <stop offset="55%" stop-color="#F6F2E9"/>
+                <stop offset="100%" stop-color="#EAE3D5"/>
+              </linearGradient>
+              <radialGradient id="p4-lens" cx="38%" cy="34%" r="68%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+                <stop offset="68%" stop-color="#EBF3EF" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#154C3B" stop-opacity="0.14"/>
+              </radialGradient>
+              <linearGradient id="p4-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F1D092"/>
+                <stop offset="48%" stop-color="#DFB267"/>
+                <stop offset="100%" stop-color="#B6873E"/>
+              </linearGradient>
+              <linearGradient id="p4-handle" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#1D5F4A"/>
+                <stop offset="50%" stop-color="#134435"/>
+                <stop offset="100%" stop-color="#0A281E"/>
+              </linearGradient>
+              <filter id="p4-soft-sh" x="-25%" y="-25%" width="150%" height="150%">
+                <feOffset dx="0" dy="6" in="SourceAlpha" result="off"/>
+                <feGaussianBlur stdDeviation="5.5" in="off" result="blur"/>
+                <feColorMatrix type="matrix" values="0 0 0 0 0.04  0 0 0 0 0.17  0 0 0 0 0.13  0 0 0 0.15 0" in="blur" result="sh"/>
+                <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="p4-mag-sh" x="-35%" y="-35%" width="170%" height="170%">
+                <feOffset dx="3" dy="8" in="SourceAlpha" result="off"/>
+                <feGaussianBlur stdDeviation="5" in="off" result="blur"/>
+                <feColorMatrix type="matrix" values="0 0 0 0 0.04  0 0 0 0 0.16  0 0 0 0 0.12  0 0 0 0.23 0" in="blur" result="sh"/>
+                <feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <ellipse cx="240" cy="162" rx="120" ry="86" fill="url(#p4-aura)"/>
+            <ellipse cx="242" cy="264" rx="112" ry="13" fill="url(#p4-ground)"/>
+
+            <!-- 统一微点缀 -->
+            <circle cx="116" cy="110" r="2.4" fill="#DFB267" opacity="0.68"/>
+            <circle cx="352" cy="108" r="3.8" fill="none" stroke="#89A096" stroke-width="1.2" opacity="0.45"/>
+            <g stroke="#7D968B" stroke-width="1.3" stroke-linecap="round" opacity="0.45">
+              <line x1="130" y1="220" x2="130" y2="228"/>
+              <line x1="126" y1="224" x2="134" y2="224"/>
+            </g>
+            <circle cx="364" cy="184" r="2" fill="#DFB267" opacity="0.55"/>
+
+            <!-- 底层微扇深墨绿词表卡 -->
+            <g transform="rotate(-6 212 154)" filter="url(#p4-soft-sh)">
+              <rect x="130" y="68" width="164" height="172" rx="11" fill="url(#p4-cover)"/>
+              <line x1="144" y1="76" x2="144" y2="232" stroke="#E5B870" stroke-opacity="0.24" stroke-width="1.2"/>
+              <rect x="130.6" y="68.6" width="162.8" height="170.8" rx="10.4" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.2"/>
+            </g>
+
+            <!-- 前景暖白 Folio 词表清单页（带微拱纸缘与三态圆点列） -->
+            <g filter="url(#p4-soft-sh)">
+              <path d="M 158 64 C 202 60, 256 57, 302 59 Q 310 59.5, 310 68 L 310 226 Q 310 234, 302 234 L 158 234 Q 150 234, 150 226 L 150 72 Q 150 64.5, 158 64 Z" fill="url(#p4-paper)" stroke="#154C3B" stroke-opacity="0.2" stroke-width="1.3"/>
+              <path d="M 159 65.2 C 202 61.2, 256 58.2, 301 60.2" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.3" stroke-linecap="round"/>
+
+              <!-- 左侧 Folio 标志性单词状态圆点列（静默空态） -->
+              <g fill="none" stroke="#C0CBC5" stroke-width="1.4">
+                <circle cx="176" cy="98" r="4"/>
+                <circle cx="176" cy="128" r="4"/>
+                <circle cx="176" cy="158" r="4" stroke-dasharray="2.5 2.5"/>
+                <circle cx="176" cy="188" r="4" opacity="0.65"/>
+              </g>
+              <!-- 淡隐的列表词条占位横线 -->
+              <rect x="192" y="96" width="76" height="3.8" rx="1.9" fill="#D2DBD6"/>
+              <rect x="192" y="126" width="58" height="3.6" rx="1.8" fill="#DAE2DE"/>
+              <line x1="193" y1="158" x2="254" y2="158" stroke="#CBD5D0" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 5"/>
+              <rect x="192" y="186.5" width="42" height="3.2" rx="1.6" fill="#E1E7E4"/>
+            </g>
+
+            <!-- 暖金镜框 × 深墨绿漆柄古典阅读放大镜 -->
+            <g filter="url(#p4-mag-sh)">
+              <!-- 镜柄与连接金环（以镜心 276,162 为原点旋转 44° 向右下延伸） -->
+              <g transform="translate(276, 162) rotate(-46)">
+                <!-- 颈部连接金环 -->
+                <rect x="-4.8" y="42" width="9.6" height="9" rx="2" fill="url(#p4-gold)"/>
+                <!-- 渐宽漆面深墨绿手柄 -->
+                <path d="M -5.2 50 L 5.2 50 L 6.6 104 Q 6.6 111, 0 111 Q -6.6 111, -6.6 104 Z" fill="url(#p4-handle)"/>
+                <!-- 手柄柔光 -->
+                <line x1="-2.2" y1="54" x2="-2.6" y2="102" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.6" stroke-linecap="round"/>
+                <!-- 尾端微金饰环 -->
+                <rect x="-6.3" y="96" width="12.6" height="3.2" rx="1.2" fill="url(#p4-gold)"/>
+              </g>
+
+              <!-- 光学镜片玻璃底 -->
+              <circle cx="276" cy="162" r="41" fill="url(#p4-lens)"/>
+              <!-- 镜内空白检索虚线（表达“仔细筛查，暂无匹配”） -->
+              <line x1="256" y1="162" x2="296" y2="162" stroke="#154C3B" stroke-opacity="0.34" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 5.5"/>
+              <!-- 镜面弧形柔和反光 -->
+              <path d="M 249 144 A 31 31 0 0 1 286 132" fill="none" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="294" cy="136" r="1.8" fill="#FFFFFF" opacity="0.72"/>
+
+              <!-- 哑光暖金双层精密镜框 -->
+              <circle cx="276" cy="162" r="42.5" fill="none" stroke="url(#p4-gold)" stroke-width="5.6"/>
+              <circle cx="276" cy="162" r="39.6" fill="none" stroke="#8C6529" stroke-opacity="0.32" stroke-width="1"/>
+              <circle cx="276" cy="162" r="45.2" fill="none" stroke="#FFF6E3" stroke-opacity="0.35" stroke-width="0.9"/>
+            </g>
+          </svg>

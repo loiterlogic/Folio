@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Folio — Hardcover Card Background Studio (2400×1536 / 1200×768)</title>
+<style>
+  :root {
+    --bg: #0c1210;
+    --panel: #131b18;
+    --border: rgba(245, 240, 230, 0.09);
+    --text: #ece7dc;
+    --muted: #98a39d;
+    --gold: #e5b870;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.55;
+    padding: 36px 28px 72px;
+  }
+  .container { max-width: 1280px; margin: 0 auto; }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  .brand-title {
+    font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
+      STSong, "SimSun", "Times New Roman", serif;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: #f5f0e6;
+  }
+  .brand-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .toggle-btn {
+    background: #18221e;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .toggle-btn:hover { border-color: rgba(229, 184, 112, 0.45); }
+  .toggle-btn.active {
+    background: rgba(21, 76, 59, 0.55);
+    border-color: rgba(229, 184, 112, 0.6);
+    color: #f7ebd4;
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--muted);
+  }
+  .toggle-btn.active .dot { background: var(--gold); }
+
+  .directions {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .card-section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+    gap: 28px;
+    align-items: center;
+  }
+  @media (max-width: 920px) {
+    .card-section { grid-template-columns: 1fr; }
+  }
+
+  /* Preview Stage */
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 25 / 16;
+    border-radius: 22px; /* 仅模拟 App 裁切圆角；导出画布为严格无圆角矩形 */
+    overflow: hidden;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255,255,255,0.06);
+    background: #0B2C22;
+    transition: border-radius 0.25s ease;
+  }
+  body.raw-corners .stage-wrap { border-radius: 0; }
+  .stage-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Live App UI Simulator Overlay (strictly preview-only) */
+  .ui-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    padding: 8% 7.2% 7.2%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  body.show-ui .ui-overlay { opacity: 1; }
+
+  .ui-top-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .ui-meta-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .ui-small-1 {
+    font-size: clamp(9px, 1.05vw, 12px);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(245, 240, 230, 0.72);
+    font-weight: 500;
+  }
+  .ui-small-2 {
+    font-size: clamp(10px, 1.15vw, 13px);
+    color: rgba(245, 240, 230, 0.54);
+  }
+  .ui-mid-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: -2%;
+  }
+  .ui-serif-title {
+    font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
+      STSong, "Times New Roman", serif;
+    font-size: clamp(28px, 4.1vw, 44px);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    line-height: 1.05;
+  }
+  .ui-progress-ring {
+    width: clamp(44px, 6.2vw, 62px);
+    height: clamp(44px, 6.2vw, 62px);
+    position: relative;
+    display: grid;
+    place-items: center;
+    margin-right: 1%;
+  }
+  .ui-progress-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ui-progress-label {
+    position: absolute;
+    font-size: clamp(10px, 1.1vw, 13px);
+    color: rgba(255, 255, 255, 0.9);
+    font-variant-numeric: tabular-nums;
+  }
+  .ui-bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .ui-pill {
+    width: 66%;
+    height: clamp(34px, 4.5vw, 46px);
+    border-radius: 999px;
+    background: #f8f6f1;
+    color: #0f362a;
+    font-size: clamp(11px, 1.3vw, 14px);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.02em;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  }
+  .ui-small-btn {
+    width: clamp(34px, 4.5vw, 46px);
+    height: clamp(34px, 4.5vw, 46px);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    display: grid;
+    place-items: center;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 15px;
+  }
+
+  /* Safe Crop (8% L/R, 6% T/B) & Calm Zones Overlay */
+  .guides-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+  }
+  body.show-guides .guides-overlay { opacity: 1; }
+  .safe-box {
+    position: absolute;
+    left: 8%; right: 8%; top: 6%; bottom: 6%;
+    border: 1px dashed rgba(229, 184, 112, 0.7);
+  }
+  .safe-label {
+    position: absolute;
+    right: 8.8%; top: 7%;
+    font-size: 10px;
+    color: rgba(229, 184, 112, 0.85);
+    background: rgba(11, 44, 34, 0.72);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .calm-tl {
+    position: absolute;
+    left: 0; top: 0; width: 35%; height: 42%;
+    background: rgba(120, 220, 190, 0.07);
+    border-right: 1px dotted rgba(120, 220, 190, 0.45);
+    border-bottom: 1px dotted rgba(120, 220, 190, 0.45);
+  }
+  .calm-ring {
+    position: absolute;
+    left: 73%; top: 27%;
+    width: 17%; aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: rgba(120, 220, 190, 0.08);
+    border: 1px dotted rgba(120, 220, 190, 0.55);
+  }
+  .calm-bottom {
+    position: absolute;
+    left: 0; right: 0; bottom: 0; height: 30%;
+    background: rgba(120, 220, 190, 0.07);
+    border-top: 1px dotted rgba(120, 220, 190, 0.45);
+  }
+
+  /* Info & Export Controls */
+  .meta-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .dir-tag {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .dir-name {
+    font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
+      STSong, "SimSun", serif;
+    font-size: 21px;
+    font-weight: 400;
+    color: #f6f1e7;
+  }
+  .dir-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .spec-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .spec-pill {
+    font-size: 11.5px;
+    color: #c2cbc6;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .export-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .btn-export {
+    background: #1a2823;
+    color: #eee9de;
+    border: 1px solid rgba(245, 240, 230, 0.12);
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    text-align: center;
+  }
+  .btn-export:hover {
+    background: #154C3B;
+    border-color: rgba(229, 184, 112, 0.55);
+    color: #fff;
+  }
+  .btn-loupe {
+    grid-column: 1 / -1;
+    background: transparent;
+    border: 1px dashed rgba(229, 184, 112, 0.35);
+    color: var(--gold);
+  }
+  .btn-loupe:hover {
+    background: rgba(229, 184, 112, 0.1);
+    color: #f3ce8d;
+  }
+
+  /* 1:1 Macro Modal */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 10, 8, 0.86);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 999;
+  }
+  .modal.open { display: flex; }
+  .modal-box {
+    background: #121a17;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 18px;
+    max-width: 92vw;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .modal-close {
+    background: #1c2924;
+    color: #eee;
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .loupe-canvas {
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>
+</head>
+<body class="show-ui">
+<!--
+  Export mode — used by tools/render-hardcover.mjs:
+    hardcover-studio.html?export=dir1  (also dir2 / dir3)
+  Renders that direction on a bare 2400x1536 canvas with all page chrome hidden,
+  so a headless screenshot is a pixel-exact export.
+-->
+<style>
+  body.export-mode { padding: 0; background: #0B2C22; overflow: hidden; }
+  body.export-mode .container, body.export-mode .modal { display: none !important; }
+  body.export-mode #exportStage {
+    position: fixed; inset: 0; width: 2400px; height: 1536px;
+  }
+  body.export-mode #exportStage canvas { display: block; width: 2400px; height: 1536px; }
+</style>
+<div class="container">
+  <header>
+    <div>
+      <div class="brand-title">Folio · Hardcover Card Background Studio</div>
+      <div class="brand-sub">严格 25:16 (1.5625:1) · 原生 2400×1536 &amp; 1200×768 · 无透明、无圆角 · 延续 Logo 1《柔弧折页》语言</div>
+    </div>
+    <div class="toolbar">
+      <button class="toggle-btn active" id="btnToggleUI"><span class="dot"></span>模拟 App UI 叠加</button>
+      <button class="toggle-btn" id="btnToggleGuides"><span class="dot"></span>8%/6% 裁切与平静区</button>
+      <button class="toggle-btn" id="btnToggleCorners"><span class="dot"></span>显示原生直角边缘</button>
+    </div>
+  </header>
+
+  <div class="directions" id="directionsRoot"></div>
+</div>
+
+<!-- 1:1 纹理微距检视弹窗 -->
+<div class="modal" id="loupeModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span id="loupeTitle">1:1 原生像素纹理微距 (2400×1536 中心裁切 760×480)</span>
+      <button class="modal-close" id="btnCloseModal">关闭</button>
+    </div>
+    <canvas id="loupeCanvas" class="loupe-canvas" width="760" height="480"></canvas>
+  </div>
+</div>
+
+<script>
+(() => {
+  const W = 2400;
+  const H = 1536;
+
+  // Deterministic PRNG for curated, reproducible craft textures
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function() {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Generate authentic woven buckram bookcloth tile (high-frequency, seamless)
+  function createBuckramTile(size, pitch, strength, seed) {
+    const c = document.createElement('canvas');
+    c.width = size; c.height = size;
+    const ctx = c.getContext('2d');
+    const img = ctx.createImageData(size, size);
+    const d = img.data;
+    const rnd = mulberry32(seed);
+
+    // Precompute gentle row/col thread thickness variation (natural linen slub)
+    const rowSlub = new Float32Array(size);
+    const colSlub = new Float32Array(size);
+    for (let i = 0; i < size; i++) {
+      rowSlub[i] = (rnd() - 0.5) * 0.65;
+      colSlub[i] = (rnd() - 0.5) * 0.65;
+    }
+
+    for (let y = 0; y < size; y++) {
+      const wy = Math.sin((y / pitch) * Math.PI * 2);
+      const yCell = Math.floor(y / pitch) & 1;
+      for (let x = 0; x < size; x++) {
+        const wx = Math.sin((x / pitch) * Math.PI * 2);
+        const xCell = Math.floor(x / pitch) & 1;
+
+        // Interlaced plain weave: warp over weft alternates each cell
+        const over = (xCell ^ yCell) === 0;
+        const weave = over
+          ? (0.55 * wx - 0.25 * wy + rowSlub[y])
+          : (0.55 * wy - 0.25 * wx + colSlub[x]);
+
+        const microGrain = (rnd() - 0.5) * 0.9;
+        const val = 128 + (weave * 18 + microGrain * 11) * strength;
+        const clamped = Math.max(0, Math.min(255, val | 0));
+
+        const idx = (y * size + x) * 4;
+        // Subtle warm paper-cotton tint in brights, deep emerald in shadows
+        d[idx]     = clamped;
+        d[idx + 1] = clamped;
+        d[idx + 2] = Math.max(0, clamped - 3);
+        d[idx + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return c;
+  }
+
+  // Generate isotropic cold-press cotton rag paper tile (non-grid organic fiber)
+  function createRagPaperTile(size, seed) {
+    const c = document.createElement('canvas');
+    c.width = size; c.height = size;
+    const ctx = c.getContext('2d');
+    const img = ctx.createImageData(size, size);
+    const d = img.data;
+    const rnd = mulberry32(seed);
+
+    // Low-contrast stipple base
+    for (let i = 0; i < d.length; i += 4) {
+      const g = 128 + ((rnd() + rnd() - 1) * 18);
+      d[i] = g;
+      d[i + 1] = g;
+      d[i + 2] = g - 2;
+      d[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+
+    // Subtle organic short cotton fibers wrapped seamlessly
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 650; i++) {
+      const x = rnd() * size;
+      const y = rnd() * size;
+      const len = 4 + rnd() * 14;
+      const ang = rnd() * Math.PI * 2;
+      const bright = rnd() > 0.48;
+      ctx.strokeStyle = bright ? 'rgba(210, 204, 190, 0.08)' : 'rgba(18, 28, 24, 0.11)';
+      ctx.lineWidth = 0.7 + rnd() * 0.9;
+      for (const ox of [-size, 0, size]) {
+        for (const oy of [-size, 0, size]) {
+          if (x + ox < -20 || x + ox > size + 20 || y + oy < -20 || y + oy > size + 20) continue;
+          ctx.beginPath();
+          ctx.moveTo(x + ox, y + oy);
+          ctx.quadraticCurveTo(
+            x + ox + Math.cos(ang + 0.35) * len * 0.5,
+            y + oy + Math.sin(ang + 0.35) * len * 0.5,
+            x + ox + Math.cos(ang) * len,
+            y + oy + Math.sin(ang) * len
+          );
+          ctx.stroke();
+        }
+      }
+    }
+    return c;
+  }
+
+  // Fine anti-banding micro-dither overlay (prevents 8-bit green gradient banding)
+  function createDitherTile(size, seed) {
+    const c = document.createElement('canvas');
+    c.width = size; c.height = size;
+    const ctx = c.getContext('2d');
+    const img = ctx.createImageData(size, size);
+    const d = img.data;
+    const rnd = mulberry32(seed);
+    for (let i = 0; i < d.length; i += 4) {
+      const v = 128 + ((rnd() - 0.5) * 14);
+      d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    return c;
+  }
+
+  // Pre-build shared procedural texture tiles
+  const buckramFine = createBuckramTile(512, 4, 0.95, 104729);
+  const buckramSlub = createBuckramTile(383, 6, 0.6, 224737); // coprime size prevents repeat artifacts
+  const ragPaper    = createRagPaperTile(512, 350377);
+  const ditherTile  = createDitherTile(256, 499979);
+
+  // Common smooth deep forest green hardcover base (#154C3B -> #103D2F -> #0B2C22)
+  function drawForestBase(ctx, lightX, lightY) {
+    ctx.fillStyle = '#0B2C22';
+    ctx.fillRect(0, 0, W, H);
+
+    // Smooth vertical-diagonal main body
+    const baseGrad = ctx.createLinearGradient(W * 0.12, 0, W * 0.45, H);
+    baseGrad.addColorStop(0.00, '#154C3B');
+    baseGrad.addColorStop(0.38, '#124234');
+    baseGrad.addColorStop(0.66, '#0E362A');
+    baseGrad.addColorStop(1.00, '#0B2C22');
+    ctx.fillStyle = baseGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle indirect library desk-lamp falloff (very restrained, zero glare)
+    const lamp = ctx.createRadialGradient(W * lightX, H * lightY, 60, W * lightX, H * lightY, W * 0.68);
+    lamp.addColorStop(0.00, 'rgba(26, 90, 70, 0.34)');
+    lamp.addColorStop(0.45, 'rgba(16, 61, 47, 0.14)');
+    lamp.addColorStop(1.00, 'rgba(11, 44, 34, 0)');
+    ctx.fillStyle = lamp;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // Soft bottom-30% & mid-right calm guarantee glaze
+  function applyCalmGlaze(ctx) {
+    // Bottom 30% serene darkening
+    const bot = ctx.createLinearGradient(0, H * 0.62, 0, H);
+    bot.addColorStop(0.00, 'rgba(11, 44, 34, 0)');
+    bot.addColorStop(0.55, 'rgba(11, 44, 34, 0.42)');
+    bot.addColorStop(1.00, 'rgba(10, 40, 31, 0.78)');
+    ctx.fillStyle = bot;
+    ctx.fillRect(0, H * 0.62, W, H * 0.38);
+
+    // Mid-right progress ring calm pocket (~x=81%, y=43%)
+    const ringCalm = ctx.createRadialGradient(W * 0.815, H * 0.435, 40, W * 0.815, H * 0.435, W * 0.14);
+    ringCalm.addColorStop(0.00, 'rgba(13, 51, 39, 0.46)');
+    ringCalm.addColorStop(0.65, 'rgba(13, 51, 39, 0.16)');
+    ringCalm.addColorStop(1.00, 'rgba(13, 51, 39, 0)');
+    ctx.fillStyle = ringCalm;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle anti-banding micro-dither
+    ctx.save();
+    ctx.globalCompositeOperation = 'soft-light';
+    ctx.globalAlpha = 0.14;
+    ctx.fillStyle = ctx.createPattern(ditherTile, 'repeat');
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  // Helper: Draw a feather-faded gilt cubic Bezier filament (zero hard start/end!)
+  function drawWhisperedGiltArc(ctx, p0, c1, c2, p3, width, peakAlpha, haloAlpha) {
+    // Soft ambient warm-gold halo under the filament
+    if (haloAlpha > 0) {
+      ctx.save();
+      ctx.filter = 'blur(16px)';
+      const hGrad = ctx.createLinearGradient(p0[0], p0[1], p3[0], p3[1]);
+      hGrad.addColorStop(0.00, 'rgba(229, 184, 112, 0)');
+      hGrad.addColorStop(0.28, `rgba(229, 184, 112, ${haloAlpha * 0.65})`);
+      hGrad.addColorStop(0.55, `rgba(229, 184, 112, ${haloAlpha})`);
+      hGrad.addColorStop(0.82, `rgba(229, 184, 112, ${haloAlpha * 0.55})`);
+      hGrad.addColorStop(1.00, 'rgba(229, 184, 112, 0)');
+      ctx.strokeStyle = hGrad;
+      ctx.lineWidth = width * 7;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(p0[0], p0[1]);
+      ctx.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], p3[0], p3[1]);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Crisp whispered filament fading smoothly to 0 at both tips
+    ctx.save();
+    const grad = ctx.createLinearGradient(p0[0], p0[1], p3[0], p3[1]);
+    grad.addColorStop(0.00, 'rgba(229, 184, 112, 0)');
+    grad.addColorStop(0.22, `rgba(229, 184, 112, ${peakAlpha * 0.55})`);
+    grad.addColorStop(0.52, `rgba(229, 184, 112, ${peakAlpha})`);
+    grad.addColorStop(0.80, `rgba(229, 184, 112, ${peakAlpha * 0.5})`);
+    grad.addColorStop(1.00, 'rgba(229, 184, 112, 0)');
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(p0[0], p0[1]);
+    ctx.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], p3[0], p3[1]);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* =========================================================================
+   * DIRECTION 1: 《柔弧暗纹》 Whispered Folio Contours
+   * ========================================================================= */
+  function renderDirection1(canvas) {
+    const ctx = canvas.getContext('2d', { alpha: false });
+    drawForestBase(ctx, 0.44, 0.24);
+
+    // 1. Soft blind-debossed sculptural folio swells (echoing Logo 1 curves, heavily feathered)
+    const relief = document.createElement('canvas');
+    relief.width = W; relief.height = H;
+    const rctx = relief.getContext('2d');
+
+    rctx.filter = 'blur(68px)';
+    // Upper folio gentle convex swell
+    rctx.fillStyle = 'rgba(27, 94, 73, 0.34)';
+    rctx.beginPath();
+    rctx.moveTo(W * 0.35, H * 0.44);
+    rctx.bezierCurveTo(W * 0.47, H * 0.24, W * 0.60, H * 0.17, W * 0.73, H * 0.18);
+    rctx.bezierCurveTo(W * 0.72, H * 0.29, W * 0.70, H * 0.35, W * 0.65, H * 0.37);
+    rctx.bezierCurveTo(W * 0.54, H * 0.38, W * 0.44, H * 0.45, W * 0.35, H * 0.54);
+    rctx.closePath();
+    rctx.fill();
+
+    // Soft cast-shadow trough under upper folio curve
+    rctx.fillStyle = 'rgba(7, 30, 22, 0.44)';
+    rctx.beginPath();
+    rctx.moveTo(W * 0.36, H * 0.50);
+    rctx.bezierCurveTo(W * 0.47, H * 0.39, W * 0.58, H * 0.34, W * 0.68, H * 0.35);
+    rctx.bezierCurveTo(W * 0.66, H * 0.41, W * 0.56, H * 0.46, W * 0.37, H * 0.58);
+    rctx.closePath();
+    rctx.fill();
+
+    // Secondary lower-mid folio gentle swell (stays well above bottom 30% & left of ring)
+    rctx.fillStyle = 'rgba(24, 86, 67, 0.24)';
+    rctx.beginPath();
+    rctx.moveTo(W * 0.38, H * 0.59);
+    rctx.bezierCurveTo(W * 0.49, H * 0.46, W * 0.59, H * 0.41, W * 0.69, H * 0.42);
+    rctx.bezierCurveTo(W * 0.67, H * 0.51, W * 0.62, H * 0.56, W * 0.53, H * 0.59);
+    rctx.bezierCurveTo(W * 0.46, H * 0.61, W * 0.41, H * 0.64, W * 0.38, H * 0.66);
+    rctx.closePath();
+    rctx.fill();
+
+    ctx.drawImage(relief, 0, 0);
+
+    // 2. Authentic woven buckram bookcloth texture (dual coprime scale)
+    ctx.save();
+    ctx.globalCompositeOperation = 'soft-light';
+    ctx.globalAlpha = 0.26;
+    ctx.fillStyle = ctx.createPattern(buckramFine, 'repeat');
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 0.14;
+    ctx.fillStyle = ctx.createPattern(buckramSlub, 'repeat');
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+
+    // 3. Restrained warm gold #E5B870 whispered folio crest arcs (100% clear of calm & crop zones)
+    drawWhisperedGiltArc(
+      ctx,
+      [W * 0.36, H * 0.43],
+      [W * 0.48, H * 0.24],
+      [W * 0.60, H * 0.18],
+      [W * 0.72, H * 0.19],
+      2.6, 0.24, 0.042
+    );
+    drawWhisperedGiltArc(
+      ctx,
+      [W * 0.39, H * 0.57],
+      [W * 0.49, H * 0.45],
+      [W * 0.58, H * 0.41],
+      [W * 0.67, H * 0.42],
+      2.0, 0.14, 0.025
+    );
+
+    applyCalmGlaze(ctx);
+  }
+
+  /* =========================================================================
+   * DIRECTION 2: 《书衣暗织》 Woven Buckram & Gilt Thread
+   * ========================================================================= */
+  function renderDirection2(canvas) {
+    const ctx = canvas.getContext('2d', { alpha: false });
+    drawForestBase(ctx, 0.48, 0.28);
+
+    // 1. Hand-dyed cloth subtle atmospheric tone variation (no hard edges, no mesh blobs)
+    const cloud = document.createElement('canvas');
+    cloud.width = W; cloud.height = H;
+    const cctx = cloud.getContext('2d');
+    const rnd = mulberry32(88101);
+    cctx.filter = 'blur(120px)';
+    for (let i = 0; i < 8; i++) {
+      const cx = W * (0.15 + rnd() * 0.7);
+      const cy = H * (0.12 + rnd() * 0.62);
+      const rad = 260 + rnd() * 340;
+      cctx.fillStyle = i % 2 === 0 ? 'rgba(24, 88, 68, 0.16)' : 'rgba(8, 33, 25, 0.20)';
+      cctx.beginPath();
+      cctx.arc(cx, cy, rad, 0, Math.PI * 2);
+      cctx.fill();
+    }
+    ctx.drawImage(cloud, 0, 0);
+
+    // 2. Hero tactile English buckram weave (richer close-up craft, dark calm at a glance)
+    ctx.save();
+    ctx.globalCompositeOperation = 'soft-light';
+    ctx.globalAlpha = 0.38;
+    ctx.fillStyle = ctx.createPattern(buckramFine, 'repeat');
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 0.22;
+    ctx.fillStyle = ctx.createPattern(buckramSlub, 'repeat');
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+
+    // 3. Restrained warm gold #E5B870 ambient sheen & woven weft micro-threads
+    // Confined softly to upper-central pocket (x: 34%..72%, y: 14%..55%)
+    const warmSheen = ctx.createRadialGradient(W * 0.53, H * 0.33, 30, W * 0.53, H * 0.33, W * 0.23);
+    warmSheen.addColorStop(0.00, 'rgba(229, 184, 112, 0.055)');
+    warmSheen.addColorStop(0.55, 'rgba(229, 184, 112, 0.018)');
+    warmSheen.addColorStop(1.00, 'rgba(229, 184, 112, 0)');
+    ctx.fillStyle = warmSheen;
+    ctx.fillRect(0, 0, W, H);
+
+    // Delicate woven horizontal gold silk weft glints aligned strictly to cloth pitch
+    const trnd = mulberry32(41903);
+    const threadCount = 18;
+    for (let i = 0; i < threadCount; i++) {
+      // Sample inside calm-safe central-upper ellipse
+      const ang = trnd() * Math.PI * 2;
+      const dist = Math.sqrt(trnd());
+      const cx = W * (0.525 + Math.cos(ang) * dist * 0.16);
+      const cyRaw = H * (0.34 + Math.sin(ang) * dist * 0.17);
+      const cy = Math.round(cyRaw / 4) * 4 + 2; // snap precisely to buckram weft row!
+      const len = 140 + trnd() * 260;
+      const x1 = Math.max(W * 0.34, cx - len * 0.5);
+      const x2 = Math.min(W * 0.72, cx + len * 0.5);
+      const alpha = (0.07 + (1 - dist) * 0.13);
+
+      const g = ctx.createLinearGradient(x1, cy, x2, cy);
+      g.addColorStop(0.0, 'rgba(229, 184, 112, 0)');
+      g.addColorStop(0.35, `rgba(229, 184, 112, ${alpha * 0.75})`);
+      g.addColorStop(0.5, `rgba(229, 184, 112, ${alpha})`);
+      g.addColorStop(0.65, `rgba(229, 184, 112, ${alpha * 0.75})`);
+      g.addColorStop(1.0, 'rgba(229, 184, 112, 0)');
+
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 1.6 + trnd() * 0.8;
+      ctx.beginPath();
+      ctx.moveTo(x1, cy);
+      ctx.lineTo(x2, cy);
+      ctx.stroke();
+    }
+
+    applyCalmGlaze(ctx);
+  }
+
+  /* =========================================================================
+   * DIRECTION 3: 《叠纸清影》 Layered Rag Paper & Fore-edge Gilt
+   * ========================================================================= */
+  function renderDirection3(canvas) {
+    const ctx = canvas.getContext('2d', { alpha: false });
+    drawForestBase(ctx, 0.38, 0.26);
+
+    // 1. Three broad translucent fanned paper washes (feathered softly, zero seams)
+    const wash = document.createElement('canvas');
+    wash.width = W; wash.height = H;
+    const wctx = wash.getContext('2d');
+    wctx.filter = 'blur(92px)';
+
+    // Wash Layer 1 (broad far leaf sweep)
+    wctx.fillStyle = 'rgba(25, 89, 69, 0.28)';
+    wctx.beginPath();
+    wctx.moveTo(W * 0.30, H * 0.66);
+    wctx.bezierCurveTo(W * 0.44, H * 0.40, W * 0.58, H * 0.16, W * 0.74, H * 0.11);
+    wctx.lineTo(W * 0.78, H * 0.34);
+    wctx.bezierCurveTo(W * 0.62, H * 0.45, W * 0.48, H * 0.58, W * 0.36, H * 0.72);
+    wctx.closePath();
+    wctx.fill();
+
+    // Wash Layer 2 (mid recessed paper shadow)
+    wctx.fillStyle = 'rgba(8, 32, 24, 0.38)';
+    wctx.beginPath();
+    wctx.moveTo(W * 0.36, H * 0.66);
+    wctx.bezierCurveTo(W * 0.50, H * 0.48, W * 0.63, H * 0.34, W * 0.75, H * 0.28);
+    wctx.lineTo(W * 0.74, H * 0.46);
+    wctx.bezierCurveTo(W * 0.60, H * 0.55, W * 0.48, H * 0.65, W * 0.38, H * 0.73);
+    wctx.closePath();
+    wctx.fill();
+
+    // Wash Layer 3 (gentle inner paper highlight)
+    wctx.fillStyle = 'rgba(28, 96, 75, 0.22)';
+    wctx.beginPath();
+    wctx.moveTo(W * 0.35, H * 0.54);
+    wctx.bezierCurveTo(W * 0.47, H * 0.35, W * 0.58, H * 0.23, W * 0.70, H * 0.19);
+    wctx.bezierCurveTo(W * 0.66, H * 0.32, W * 0.55, H * 0.46, W * 0.40, H * 0.60);
+    wctx.closePath();
+    wctx.fill();
+
+    ctx.drawImage(wash, 0, 0);
+
+    // 2. Organic cold-press cotton rag paper grain (distinct from linen weave)
+    ctx.save();
+    ctx.globalCompositeOperation = 'soft-light';
+    ctx.globalAlpha = 0.34;
+    ctx.fillStyle = ctx.createPattern(ragPaper, 'repeat');
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+
+    // 3. Restrained warm gold #E5B870 trio of fanned fore-edge gilt whispers
+    // Progressive Ebbinghaus-like spacing, strictly inside safe calm-free zone
+    drawWhisperedGiltArc(
+      ctx,
+      [W * 0.37, H * 0.47],
+      [W * 0.48, H * 0.30],
+      [W * 0.59, H * 0.20],
+      [W * 0.70, H * 0.17],
+      2.1, 0.20, 0.036
+    );
+    drawWhisperedGiltArc(
+      ctx,
+      [W * 0.39, H * 0.52],
+      [W * 0.50, H * 0.37],
+      [W * 0.60, H * 0.28],
+      [W * 0.70, H * 0.26],
+      1.7, 0.135, 0.022
+    );
+    drawWhisperedGiltArc(
+      ctx,
+      [W * 0.42, H * 0.59],
+      [W * 0.52, H * 0.47],
+      [W * 0.61, H * 0.39],
+      [W * 0.69, H * 0.38],
+      1.4, 0.085, 0.014
+    );
+
+    applyCalmGlaze(ctx);
+  }
+
+  /* =========================================================================
+   * UI Gallery & Exporter Bootstrap
+   * ========================================================================= */
+  const specs = [
+    {
+      id: 'dir1',
+      tag: 'Direction 01 · 同源柔弧浮雕',
+      name: '《柔弧暗纹》 Whispered Folio Contours',
+      desc: '直接延续 Logo 1《柔弧折页》的柔美双弧造型，将其打散为精装亚麻布面上的大羽化压凹暗浮雕；仅在中上呼吸区脊线处埋入两道两端隐去的暗金丝缕，与品牌图标呼应最紧密。',
+      pills: ['英式亚麻精装布纹', 'Logo 1 柔弧压凹暗影', '双道羽化暗金脊线'],
+      render: renderDirection1
+    },
+    {
+      id: 'dir2',
+      tag: 'Direction 02 · 纯粹藏书布衣',
+      name: '《书衣暗织》 Woven Buckram & Gilt Thread',
+      desc: '完全不引入任何具象几何曲线，纯粹呈现经典牛津精装布面的经纬织感与自然染缸呼吸明暗；在中上部受光处零星织入对齐纬线的极细暗金丝线，远看如整块静谧墨绿，近看极富织物温度。',
+      pills: ['双周期自然布纹经纬', '手染布面明暗呼吸', '对齐纬线的暗金微丝'],
+      render: renderDirection2
+    },
+    {
+      id: 'dir3',
+      tag: 'Direction 03 · 染纸叠页清影',
+      name: '《叠纸清影》 Layered Rag Paper & Fore-edge Gilt',
+      desc: '改用非网格化的冷压手工棉纸纤维肌理，以三层大羽化半透明暗绿纸晕演绎“翻开的书叶”，配合间距渐宽的三缕极淡烫金书口弧迹，既有深夜书斋的静气，又暗合遗忘曲线节律。',
+      pills: ['冷压手工棉纸纤维', '三层柔晕叠页影调', '渐宽三重烫金书口'],
+      render: renderDirection3
+    }
+  ];
+
+  const masterCanvases = {};
+  const root = document.getElementById('directionsRoot');
+
+  specs.forEach((spec, idx) => {
+    const section = document.createElement('section');
+    section.className = 'card-section';
+    section.innerHTML = `
+      <div class="stage-wrap">
+        <canvas id="canvas-${spec.id}" width="${W}" height="${H}"></canvas>
+        <div class="ui-overlay">
+          <div class="ui-top-block">
+            <div class="ui-meta-lines">
+              <div class="ui-small-1">HIGH-FREQUENCY CORE · 2005–2023</div>
+              <div class="ui-small-2">42 words · 16 due for review</div>
+            </div>
+          </div>
+          <div class="ui-mid-row">
+            <div class="ui-serif-title">List 1</div>
+            <div class="ui-progress-ring">
+              <svg viewBox="0 0 60 60">
+                <circle cx="30" cy="30" r="25" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="3.2"/>
+                <circle cx="30" cy="30" r="25" fill="none" stroke="#E5B870" stroke-width="3.2"
+                        stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="52"/>
+              </svg>
+              <span class="ui-progress-label">67%</span>
+            </div>
+          </div>
+          <div class="ui-bottom-row">
+            <div class="ui-pill">Continue Session</div>
+            <div class="ui-small-btn">···</div>
+          </div>
+        </div>
+        <div class="guides-overlay">
+          <div class="calm-tl"></div>
+          <div class="calm-ring"></div>
+          <div class="calm-bottom"></div>
+          <div class="safe-box"></div>
+          <div class="safe-label">Safe Crop 8% L/R · 6% T/B</div>
+        </div>
+      </div>
+      <div class="meta-col">
+        <div class="dir-tag">${spec.tag}</div>
+        <div class="dir-name">${spec.name}</div>
+        <p class="dir-desc">${spec.desc}</p>
+        <div class="spec-pills">
+          ${spec.pills.map(p => `<span class="spec-pill">${p}</span>`).join('')}
+        </div>
+        <div class="export-grid">
+          <button class="btn-export" data-id="${spec.id}" data-w="2400" data-h="1536" data-fmt="png">导出 2400×1536 PNG</button>
+          <button class="btn-export" data-id="${spec.id}" data-w="1200" data-h="768" data-fmt="png">导出 1200×768 PNG</button>
+          <button class="btn-export" data-id="${spec.id}" data-w="2400" data-h="1536" data-fmt="jpg">导出 2400×1536 JPG</button>
+          <button class="btn-export" data-id="${spec.id}" data-w="1200" data-h="768" data-fmt="jpg">导出 1200×768 JPG</button>
+          <button class="btn-export btn-loupe" data-loupe="${spec.id}" data-name="${spec.name}">🔍 检视 1:1 原生像素纹理微距</button>
+        </div>
+      </div>
+    `;
+    root.appendChild(section);
+
+    const canvas = section.querySelector(`#canvas-${spec.id}`);
+    masterCanvases[spec.id] = canvas;
+    // Stagger rendering slightly for smooth paint
+    setTimeout(() => spec.render(canvas), idx * 40);
+  });
+
+  // --- Export mode -------------------------------------------------------
+  const exportId = new URLSearchParams(location.search).get('export');
+  if (exportId) {
+    const spec = specs.find((s) => s.id === exportId);
+    if (!spec) throw new Error('unknown direction: ' + exportId);
+    document.body.classList.add('export-mode');
+    document.body.classList.remove('show-ui');
+    const stage = document.createElement('div');
+    stage.id = 'exportStage';
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    stage.appendChild(canvas);
+    document.body.appendChild(stage);
+    spec.render(canvas);
+    document.title = 'ready:' + exportId;
+  }
+
+  // Toolbar toggles
+  const bindToggle = (btnId, className) => {
+    const btn = document.getElementById(btnId);
+    btn.addEventListener('click', () => {
+      document.body.classList.toggle(className);
+      btn.classList.toggle('active');
+    });
+  };
+  bindToggle('btnToggleUI', 'show-ui');
+  bindToggle('btnToggleGuides', 'show-guides');
+  bindToggle('btnToggleCorners', 'raw-corners');
+
+  // Export handler (always opaque, exact dimensions, zero UI/guides/rounded corners)
+  document.addEventListener('click', (e) => {
+    const expBtn = e.target.closest('[data-fmt]');
+    if (expBtn) {
+      const id = expBtn.dataset.id;
+      const w = parseInt(expBtn.dataset.w, 10);
+      const h = parseInt(expBtn.dataset.h, 10);
+      const fmt = expBtn.dataset.fmt;
+      const src = masterCanvases[id];
+
+      const out = document.createElement('canvas');
+      out.width = w; out.height = h;
+      const octx = out.getContext('2d', { alpha: false });
+      octx.imageSmoothingEnabled = true;
+      octx.imageSmoothingQuality = 'high';
+      octx.drawImage(src, 0, 0, w, h);
+
+      const mime = fmt === 'png' ? 'image/png' : 'image/jpeg';
+      const dataUrl = fmt === 'png' ? out.toDataURL(mime) : out.toDataURL(mime, 0.95);
+      const a = document.createElement('a');
+      a.download = `folio-hardcover-${id}-${w}x${h}.${fmt}`;
+      a.href = dataUrl;
+      a.click();
+      return;
+    }
+
+    const loupeBtn = e.target.closest('[data-loupe]');
+    if (loupeBtn) {
+      const src = masterCanvases[loupeBtn.dataset.loupe];
+      const modal = document.getElementById('loupeModal');
+      const lc = document.getElementById('loupeCanvas');
+      const lctx = lc.getContext('2d', { alpha: false });
+      // Sample 1:1 native pixels from the central-upper region where texture + gold meet
+      lctx.drawImage(src, 860, 260, 760, 480, 0, 0, 760, 480);
+      document.getElementById('loupeTitle').textContent =
+        `${loupeBtn.dataset.name} — 1:1 原生像素微距 (2400×1536 区域裁切)`;
+      modal.classList.add('open');
+    }
+  });
+
+  const modal = document.getElementById('loupeModal');
+  document.getElementById('btnCloseModal').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+})();
+</script>
+</body>
+</html>

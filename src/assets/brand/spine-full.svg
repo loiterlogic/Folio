@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-spine-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+              <defs>
+                <linearGradient id="sp4-pri" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1A5945"/>
+                  <stop offset="100%" stop-color="#0E3629"/>
+                </linearGradient>
+                <linearGradient id="sp4-acc" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#F0CB88"/>
+                  <stop offset="100%" stop-color="#C69546"/>
+                </linearGradient>
+              </defs>
+              <!-- 对称对开精装全卷 + 中央暖金书脊：严格位于 x:42..150, y:47..149 -->
+              <path class="sp-primary" d="M 84 56 C 72 48.5, 57 46, 46.5 47.5 Q 42 48, 42 52.5 L 42 133 Q 42 137.5, 46.5 138 C 57 137, 72 139.5, 84 148 Z" fill="url(#sp4-pri)"/>
+              <path class="sp-primary" d="M 108 56 C 120 48.5, 135 46, 145.5 47.5 Q 150 48, 150 52.5 L 150 133 Q 150 137.5, 145.5 138 C 135 137, 120 139.5, 108 148 Z" fill="url(#sp4-pri)"/>
+              <rect class="sp-accent" x="91" y="50" width="10" height="99" rx="5" fill="url(#sp4-acc)"/>
+            </svg>
