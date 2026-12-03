@@ -491,10 +491,17 @@ export function splitPassageSentences(passage: string): string[] {
  * `splitPassageSentences`.
  */
 export function splitPassageSentencesMarked(passage: string): string[] {
-  const body = (typeof passage === 'string' ? passage : '')
-    .split(/\n{2,}/)
-    .filter((block) => !/^\s*(覆盖表|自检|Coverage|Sentence patterns)/i.test(block))
-    .join(' ');
+  const blocks = (typeof passage === 'string' ? passage : '').split(/\n{2,}/);
+  // Passages generated before the coverage block was dropped from the prompt
+  // wrote `**覆盖表**`, which slipped past the old anchor and got glued onto the
+  // last graded sentence. Strip markers before testing, and treat the first
+  // Chinese-bearing block from the tail as the start of the trailing table.
+  const cut = blocks.findIndex((block, index) => {
+    const plain = block.replace(/\*\*/g, '').trim();
+    if (/^(覆盖表|自检|Coverage|Sentence patterns)/i.test(plain)) return true;
+    return index > 0 && /[\u4e00-\u9fff]/.test(plain);
+  });
+  const body = (cut === -1 ? blocks : blocks.slice(0, cut)).join(' ');
 
   return body
     .replace(/\s+/g, ' ')

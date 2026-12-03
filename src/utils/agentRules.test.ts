@@ -111,6 +111,22 @@ test('splitPassageSentences ignores the trailing coverage block', () => {
   assert.deepEqual(sentences, ['First sentence.', 'Second sentence!']);
 });
 
+test('splitPassageSentences drops a legacy bolded coverage block', () => {
+  // Passages written before the coverage block left the prompt use `**覆盖表**`,
+  // which used to slip past the anchor and stick to the last graded sentence.
+  const sentences = splitPassageSentences(
+    'First sentence. Second sentence!\n\n**覆盖表**\nreform — 改革 — 第1句\n\n**自检**：覆盖 6/8 目标词。',
+  );
+  assert.deepEqual(sentences, ['First sentence.', 'Second sentence!']);
+});
+
+test('splitPassageSentences keeps English prose but cuts a Chinese tail block', () => {
+  const sentences = splitPassageSentences(
+    'First sentence. Second sentence!\n\n自检：覆盖 6/8。句式：定语从句。',
+  );
+  assert.deepEqual(sentences, ['First sentence.', 'Second sentence!']);
+});
+
 test('countPassageWords ignores the highlight asterisks', () => {
   assert.equal(countPassageWords('We **sustain** momentum and never **abandon** hope.'), 7);
 });

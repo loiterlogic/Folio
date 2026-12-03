@@ -386,18 +386,36 @@ async function requestDeepSeekJson(input: CompletionInput): Promise<Record<strin
 
   const choice = payload.choices?.[0];
   const content = choice?.message?.content;
+  /** The model was still writing when the token budget ran out. */
+  const truncated = choice?.finish_reason === 'length';
+
   if (typeof content !== 'string' || !content.trim()) {
-    if (choice?.finish_reason === 'length') {
-      throw new AiServiceError(
-        '模型输出被 max_tokens 截断，未产出正文。请减小词表规模后重试。',
-        502,
-        'output_truncated',
-      );
-    }
+    if (truncated) throw truncatedError(maxTokens);
     throw new AiServiceError('DeepSeek 未返回可用内容', 502, 'empty_response');
   }
 
-  return extractJsonObject(content);
+  try {
+    return extractJsonObject(content);
+  } catch (error) {
+    // A cut-off reply is not a malformed reply. Reporting `invalid_json` here
+    // sent users hunting for a schema problem that does not exist, so a
+    // truncated response is retried once with the full budget before failing.
+    if (truncated && error instanceof AiServiceError && error.code === 'invalid_json') {
+      if (maxTokens < MAX_OUTPUT_TOKENS) {
+        return requestDeepSeekJson({ ...input, maxTokens: MAX_OUTPUT_TOKENS });
+      }
+      throw truncatedError(maxTokens);
+    }
+    throw error;
+  }
+}
+
+function truncatedError(maxTokens: number): AiServiceError {
+  return new AiServiceError(
+    `模型输出被 max_tokens 截断（上限 ${maxTokens}），JSON 不完整。请减少本次提交的句数或词数后重试。`,
+    502,
+    'output_truncated',
+  );
 }
 
 const WORD_INSIGHT_SYSTEM_PROMPT = `你是一位资深的考研英语词汇教练，擅长用词源、搭配与真题语境帮助学生真正记住单词。

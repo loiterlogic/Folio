@@ -232,6 +232,106 @@ test('truncated output surfaces an actionable error', async () => {
   }
 });
 
+test('a JSON reply cut off by max_tokens is reported as truncated, not malformed', async () => {
+  const originalFetch = globalThis.fetch;
+  let calls = 0;
+
+  // finish_reason "length" with partial content: the JSON looks broken, but the
+  // real cause is the token budget. It must not surface as invalid_json.
+  globalThis.fetch = (async () => {
+    calls += 1;
+    return new Response(
+      JSON.stringify({
+        choices: [{ message: { content: '{"sentences":[{"index":1,"original":"The ref' }, finish_reason: 'length' }],
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } },
+    );
+  }) as typeof fetch;
+
+  try {
+    await assert.rejects(
+      () =>
+        requestAgentGrade({
+          settings: { baseUrl: 'https://api.deepseek.com', apiKey: 'test-api-key' },
+          level: 'L3',
+          passage: 'The reform reshaped rural schools. Critics say it overlooks local needs.',
+          sentences: [{ original: 'The reform reshaped rural schools.', userTranslation: '改革重塑了农村学校' }],
+        }),
+      (err: unknown) => err instanceof AiServiceError &&
+        err.code === 'output_truncated' &&
+        /截断/.test(err.message) &&
+        !/JSON 无法解析/.test(err.message),
+    );
+    assert.equal(calls, 2, 'a truncated reply is retried once with the full token budget');
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('a complete JSON reply still parses when finish_reason is length', async () => {
+  const originalFetch = globalThis.fetch;
+
+  // Some OpenAI-compatible gateways set "length" even when the object closed.
+  // Valid JSON must win over the finish reason.
+  globalThis.fetch = (async () =>
+    new Response(
+      JSON.stringify({
+        choices: [{
+          message: {
+            content: JSON.stringify({
+              summary: 's', confidence: '中',
+              sentences: [{
+                index: 1, original: 'The reform reshaped rural schools.',
+                userTranslation: '改革重塑了农村学校', score: 4, weight: 1,
+                tags: [], problem: '', reference: '这场改革重塑了农村学校。',
+              }],
+              topIssues: [], focusWords: [], nextSuggestion: 'n',
+            }),
+          },
+          finish_reason: 'length',
+        }],
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } },
+    )) as typeof fetch;
+
+  try {
+    const result = await requestAgentGrade({
+      settings: { baseUrl: 'https://api.deepseek.com', apiKey: 'test-api-key' },
+      level: 'L3',
+      passage: 'The reform reshaped rural schools.',
+      sentences: [{ original: 'The reform reshaped rural schools.', userTranslation: '改革重塑了农村学校' }],
+    });
+    assert.equal(result.payload.summary, 's');
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('a malformed reply without truncation is still invalid_json', async () => {
+  const originalFetch = globalThis.fetch;
+
+  globalThis.fetch = (async () =>
+    new Response(
+      JSON.stringify({ choices: [{ message: { content: 'not json at all' }, finish_reason: 'stop' }] }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } },
+    )) as typeof fetch;
+
+  try {
+    await assert.rejects(
+      () =>
+        requestAgentGrade({
+          settings: { baseUrl: 'https://api.deepseek.com', apiKey: 'test-api-key' },
+          level: 'L3',
+          passage: 'The reform reshaped rural schools.',
+          sentences: [{ original: 'The reform reshaped rural schools.', userTranslation: '改革重塑了农村学校' }],
+        }),
+      (err: unknown) => err instanceof AiServiceError && err.code === 'invalid_json',
+    );
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 /* -------------------------------------------------------------------------- */
 /* Agent passage: brief constraints + repair mode                             */
 /* -------------------------------------------------------------------------- */
