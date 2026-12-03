@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { ArrowRight, X } from 'lucide-react';
+import { useBackHandler } from '../utils/backButton';
 
 /** The linework is ornamental; the meaningful labels are all outside the SVG. */
 export function CoachBookplate() {
@@ -60,6 +61,12 @@ export function CoachDialog({ label, title, description, onClose, children }: Co
     dialog.showModal();
     return () => dialog.close();
   }, []);
+
+  // Android back closes this dialog before it can leave the page.
+  useBackHandler(true, () => {
+    onClose();
+    return true;
+  });
 
   return (
     <dialog

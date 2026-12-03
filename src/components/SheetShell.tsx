@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useBackHandler } from '../utils/backButton';
 
 interface SheetShellProps {
   /** Accessible name for the dialog. */
@@ -72,6 +73,12 @@ export const SheetShell: React.FC<SheetShellProps> = ({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [requestClose]);
+
+  // Android back closes the sheet instead of leaving the page behind it.
+  useBackHandler(true, () => {
+    requestClose();
+    return true;
+  });
 
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;

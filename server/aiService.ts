@@ -717,7 +717,11 @@ export async function requestAgentGrade(input: AgentGradeRequest): Promise<{
 ${sentenceLines}
 
 请严格输出 JSON；sentences 数组与上面 ${sentences.length} 句一一对应，逐条保留 index 和原样 original。`,
-    maxTokens: Math.max(2600, 600 + sentences.length * 210),
+    // Each graded row carries the original, the student's translation, a
+    // reference translation and a CJK explanation, so 210 tokens per sentence
+    // left no headroom at L4/L5 (34–42-word sentences) and the reply was cut
+    // off mid-object. 320 keeps a full batch inside the 8192 ceiling.
+    maxTokens: Math.max(3200, 700 + sentences.length * 320),
     temperature: 0.3,
   });
 

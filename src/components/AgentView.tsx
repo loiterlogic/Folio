@@ -62,6 +62,13 @@ import {
 import { generateAgentGrade, generateAgentPassage } from '../utils/aiClient';
 import { AGENT_DIFFICULTY } from '../utils/agentDifficulty';
 import {
+  clearAgentDraft,
+  clearAllAgentDrafts,
+  loadAgentDraft,
+  saveAgentDraft,
+} from '../utils/agentDraft';
+import { BACK_PRIORITY_PAGE_STEP, useBackHandler } from '../utils/backButton';
+import {
   getAgentTaskSnapshot,
   isAgentTaskRunning,
   runAgentTask,
@@ -168,7 +175,9 @@ export const AgentView: React.FC<AgentViewProps> = ({
   const [passage, setPassage] = useState<AgentPassage | null>(pendingPassage ?? latestGradedPassage ?? null);
   const [grade, setGrade] = useState<AgentGrade | null>(pendingPassage ? null : latestGrade);
   /** One entry per passage sentence; index matches `sentences`. */
-  const [translations, setTranslations] = useState<string[]>([]);
+  const [translations, setTranslations] = useState<string[]>(
+    () => loadAgentDraft(passage?.id),
+  );
   const [showCoverage, setShowCoverage] = useState(false);
   const [showReference, setShowReference] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -203,7 +212,7 @@ export const AgentView: React.FC<AgentViewProps> = ({
     if (pendingPassage && pendingPassage !== previous.pending) {
       setPassage(pendingPassage);
       setGrade(null);
-      setTranslations([]);
+      setTranslations(loadAgentDraft(pendingPassage.id));
       setShowCoverage(false);
       setShowReference(false);
       setStage('reading');
@@ -432,7 +441,7 @@ export const AgentView: React.FC<AgentViewProps> = ({
 
   const openPendingPassage = (pending: AgentPassage) => {
     if (passage?.id !== pending.id) {
-      setTranslations([]);
+      setTranslations(loadAgentDraft(pending.id));
       setShowCoverage(false);
     }
     setPassage(pending);
@@ -532,7 +541,7 @@ export const AgentView: React.FC<AgentViewProps> = ({
     onChangeProfile(nextProfile);
     setPassage(created);
     setGrade(null);
-    setTranslations([]);
+    setTranslations(loadAgentDraft(created.id));
     setShowCoverage(false);
     setShowReference(false);
     goToStage('reading', true);
@@ -579,6 +588,8 @@ export const AgentView: React.FC<AgentViewProps> = ({
 
     const created = result.value;
     onChangeProfile(recordRound(profile, passage, created, today));
+    // The grade now owns these translations; the editable draft is stale.
+    clearAgentDraft(passage.id);
     setGrade(created);
     setShowReference(true);
     goToStage('report', true);
@@ -594,6 +605,7 @@ export const AgentView: React.FC<AgentViewProps> = ({
         ? { ...word, status: 'new', firstPassageId: null }
         : word),
     });
+    clearAgentDraft(passage?.id);
     setPassage(latestGradedPassage ?? null);
     setGrade(latestGrade);
     setTranslations([]);
@@ -613,6 +625,7 @@ export const AgentView: React.FC<AgentViewProps> = ({
   const handleReset = () => {
     if (!window.confirm('清空教练档案（词库、短文、批改记录）？学习进度不受影响。')) return;
     onChangeProfile(createEmptyAgentProfile());
+    clearAllAgentDrafts();
     setPassage(null);
     setGrade(null);
     setTranslations([]);
@@ -621,6 +634,20 @@ export const AgentView: React.FC<AgentViewProps> = ({
   };
 
   const visibleStage = stage === 'grading' ? 'reading' : stage;
+
+  /**
+   * Android back inside the coach walks the stages backwards: report → reading
+   * → intake, then releases the press so the tab bar / app exit can take it.
+   * Translations survive the step because they are persisted per passage.
+   */
+  useBackHandler(visibleStage !== 'intake', () => {
+    if (visibleStage === 'report') {
+      goToStage(passage && !passage.archived ? 'reading' : 'intake', true);
+      return true;
+    }
+    goToStage('intake', true);
+    return true;
+  }, BACK_PRIORITY_PAGE_STEP);
   const translatedCount = passageGrade
     ? passageGrade.sentences.filter((row) => row.userTranslation.trim()).length
     : translations.filter((line) => line?.trim()).length;
@@ -964,6 +991,10 @@ export const AgentView: React.FC<AgentViewProps> = ({
                                   const next = [...translations];
                                   next[index] = event.target.value;
                                   setTranslations(next);
+                                  // Persist on every keystroke: the WebView is
+                                  // killed without warning when the user swipes
+                                  // the app away, so in-memory state is lost.
+                                  saveAgentDraft(passage?.id, next);
                                 }}
                                 readOnly={Boolean(passageGrade) || !isPendingOnScreen || busy}
                                 rows={2}

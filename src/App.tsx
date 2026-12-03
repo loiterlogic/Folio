@@ -11,6 +11,12 @@ import type { AiSettings } from './types/ai';
 import type { AgentProfile } from './types/agent';
 import { loadAiSettings, saveAiSettings } from './utils/aiStorage';
 import { loadAgentProfile, saveAgentProfile } from './utils/agentStorage';
+import { App as CapacitorApp } from '@capacitor/app';
+import {
+  BACK_PRIORITY_ROUTE,
+  installAndroidBackHandler,
+  pushBackHandler,
+} from './utils/backButton';
 import { WORDBOOK_META, WORDBOOK_WORD_MAPS, WORDBOOK_WORDS } from './data/wordbooks';
 import {
   applyDailyTargetToBook,
@@ -414,6 +420,51 @@ export default function App() {
     else if (tab === 'profile') setRoute({ view: 'profile' });
     window.scrollTo({ top: 0 });
   };
+
+  /**
+   * Android back: dismiss the topmost sheet, else walk one route step back,
+   * else leave the app from a root tab. The handler is re-registered whenever
+   * the route or an overlay changes so it always sees current state.
+   */
+  useEffect(() => {
+    return installAndroidBackHandler(() => {
+      void CapacitorApp.exitApp();
+    });
+  }, []);
+
+  useEffect(() => {
+    // Overlays register themselves (SheetShell / CoachDialog / SearchSheet),
+    // so this handler only has to move between routes. It sits at the lowest
+    // priority, which is why an open sheet always closes first.
+    return pushBackHandler(() => {
+      switch (route.view) {
+        case 'settings':
+          setRoute(route.returnTo ?? { view: 'profile' });
+          window.scrollTo({ top: 0 });
+          return true;
+        case 'quiz':
+        case 'print':
+          setRoute(route.returnRoute);
+          window.scrollTo({ top: 0 });
+          return true;
+        case 'study':
+          setRoute(route.returnTo === 'calendar' ? { view: 'calendar' } : { view: 'home' });
+          window.scrollTo({ top: 0 });
+          return true;
+        case 'calendar':
+        case 'allWords':
+          setRoute({ view: 'home' });
+          window.scrollTo({ top: 0 });
+          return true;
+        case 'agent':
+        case 'profile':
+        case 'home':
+        default:
+          // Root tabs: let the press fall through so Android exits the app.
+          return false;
+      }
+    }, BACK_PRIORITY_ROUTE);
+  }, [route]);
 
   const learnedListsCount = activeBookProgress.lists.filter(
     (l) => l.status === 'learned',

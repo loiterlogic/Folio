@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import type { WordBookMeta } from '../types/vocab';
+import { useBackHandler } from '../utils/backButton';
 
 interface PlanSetupPanelProps {
   book: WordBookMeta;
@@ -25,6 +26,12 @@ export const PlanSetupPanel: React.FC<PlanSetupPanelProps> = ({
   onConfirm,
   onCancel,
 }) => {
+  // Android back dismisses the plan sheet when it can be cancelled.
+  useBackHandler(Boolean(onCancel), () => {
+    onCancel?.();
+    return true;
+  });
+
   const defaultVal = currentDailyTarget ?? 20;
   const [selectedPreset, setSelectedPreset] = useState<number | 'custom'>(
     PRESETS.includes(defaultVal) ? defaultVal : 'custom',

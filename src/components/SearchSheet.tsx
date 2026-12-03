@@ -11,6 +11,7 @@ import {
   searchWordsAcrossBooks,
 } from '../utils/studyEngine';
 import { speakWord } from '../utils/speech';
+import { useBackHandler } from '../utils/backButton';
 
 interface SearchSheetProps {
   store: AppStoreData;
@@ -50,6 +51,12 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [onClose]);
+
+  // Android back closes the search sheet rather than the app.
+  useBackHandler(true, () => {
+    onClose();
+    return true;
+  });
 
   const isSearching = query.trim().length > 0;
 
